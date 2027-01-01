@@ -3,7 +3,7 @@ param(
     [string]$Bucket = "nsw-cam-archive-a604bb740ef148ed08e8284e80",
     [string]$Prefix = "archive",
     [string]$Region = "ap-southeast-2",
-    [int]$IntervalSeconds = 300,
+    [int]$IntervalSeconds = 86400,
     [switch]$Once
 )
 
