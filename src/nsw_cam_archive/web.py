@@ -20,6 +20,7 @@ from urllib.parse import parse_qs, urlparse
 from nsw_cam_archive.auth import SESSION_COOKIE_NAME, AuthManager
 from nsw_cam_archive.config import ModuleConfig
 from nsw_cam_archive.exporter import export_camera_frames_to_dir, sanitize_location
+from nsw_cam_archive.index_db import ArchiveIndexDB
 from nsw_cam_archive.integrations.genetec_websdk import GenetecWebSdkClient
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -76,13 +77,6 @@ def _read_frame_bytes(bundle: str, offset: int, length: int) -> bytes | None:
             return None
     return None
 
-# Incremental in-memory archive index cache (parses each .jsonl file only once)
-_INDEX_LOCK = threading.Lock()
-_PARSED_INDEX_FILES: set[str] = set()
-_FRAMES_BY_CAM: dict[str, list[dict[str, Any]]] = {}
-_ARCHIVE_DATES: set[str] = set()
-_TOTAL_VALID_FRAMES: int = 0
-
 # Persistent export jobs state
 _EXPORT_LOCK = threading.Lock()
 _EXPORT_JOBS: dict[str, dict[str, Any]] = {}
@@ -95,99 +89,34 @@ def reload_runtime(config: ModuleConfig | None = None) -> None:
     _GENETEC = GenetecWebSdkClient(_CONFIG)
 
 
+# SQLite-backed archive index (low RAM, instant queries across millions of frames)
+_INDEX_DB: ArchiveIndexDB | None = None
+_INDEX_DB_DIR: Path | None = None
+
+
+def _get_index_db() -> ArchiveIndexDB:
+    global _INDEX_DB, _INDEX_DB_DIR
+    if _INDEX_DB is None or _INDEX_DB_DIR != ARCHIVE_DIR:
+        _INDEX_DB = ArchiveIndexDB(ARCHIVE_DIR)
+        _INDEX_DB_DIR = ARCHIVE_DIR
+    return _INDEX_DB
+
+
 def _sync_archive_index() -> None:
-    """Incrementally parse any new index/*.jsonl files into memory (compact & bounded)."""
-    global _TOTAL_VALID_FRAMES
-    index_dir = ARCHIVE_DIR / "index"
-    if not index_dir.exists():
-        return
-    import os
-    max_files = int(os.getenv("EXPLORER_MAX_INDEX_FILES", "500") or "500")
-    all_files = sorted(index_dir.glob("*.jsonl"))
-    if max_files > 0 and len(all_files) > max_files:
-        all_files = all_files[-max_files:]
-    with _INDEX_LOCK:
-        for path in all_files:
-            if path.name in _PARSED_INDEX_FILES:
-                continue
-            try:
-                with path.open("r", encoding="utf-8") as fh:
-                    for line in fh:
-                        line = line.strip()
-                        if not line:
-                            continue
-                        obs = json.loads(line)
-                        if obs.get("quality") != "valid":
-                            continue
-                        cid = obs.get("camera_id")
-                        if not cid:
-                            continue
-                        compact = {
-                            "camera_id": cid,
-                            "captured_at": obs.get("captured_at"),
-                            "bundle_file": obs.get("bundle_file"),
-                            "byte_offset": obs.get("byte_offset"),
-                            "byte_length": obs.get("byte_length"),
-                            "size_bytes": obs.get("size_bytes"),
-                            "sha256": obs.get("sha256"),
-                            "cf_pop": obs.get("cf_pop"),
-                        }
-                        _FRAMES_BY_CAM.setdefault(cid, []).append(compact)
-                        ts = compact["captured_at"]
-                        if ts:
-                            _ARCHIVE_DATES.add(ts[:10])
-                        _TOTAL_VALID_FRAMES += 1
-                _PARSED_INDEX_FILES.add(path.name)
-            except Exception:
-                continue
+    _get_index_db().sync()
 
 
 def _load_archive_summary() -> dict[str, Any]:
-    _sync_archive_index()
-    with _INDEX_LOCK:
-        cam_summary: dict[str, Any] = {}
-        for cid, items in _FRAMES_BY_CAM.items():
-            latest = items[-1]
-            cam_summary[cid] = {
-                "count": len(items),
-                "latest": latest,
-            }
-        return {
-            "total_frames": _TOTAL_VALID_FRAMES,
-            "dates": sorted(_ARCHIVE_DATES, reverse=True),
-            "cameras": cam_summary,
-        }
+    return _get_index_db().get_summary()
 
 
 def _load_camera_frames(cam_id: str, limit: int = 120, offset: int = 0) -> dict[str, Any]:
-    """Return chronological slice of frames for one camera (newest `limit` by default)."""
-    _sync_archive_index()
-    with _INDEX_LOCK:
-        all_items = list(_FRAMES_BY_CAM.get(cam_id) or [])
-    total = len(all_items)
-    # `all_items` is oldest -> newest. `offset` counts back from newest.
-    end = max(0, total - offset)
-    start = max(0, end - limit)
-    window = all_items[start:end]
-    return {
-        "camera_id": cam_id,
-        "total": total,
-        "offset": offset,
-        "limit": limit,
-        "has_older": start > 0,
-        "frames": window,
-    }
+    return _get_index_db().get_camera_frames(cam_id, limit=limit, offset=offset)
 
 
 def _load_archive_entries() -> list[dict[str, Any]]:
     """Legacy helper returning newest-first entries (used by export/tests)."""
-    _sync_archive_index()
-    with _INDEX_LOCK:
-        flat: list[dict[str, Any]] = []
-        for items in _FRAMES_BY_CAM.values():
-            flat.extend(items)
-    flat.sort(key=lambda r: r.get("captured_at") or "", reverse=True)
-    return flat
+    return _get_index_db().get_all_entries()
 
 
 def _load_cameras() -> list[dict[str, Any]]:
@@ -474,9 +403,7 @@ def _start_export_job(cam: dict[str, Any], limit: int, fmt: str) -> dict[str, An
 def _run_exif_export_job(job_id: str, cam: dict[str, Any], out_dir: Path) -> None:
     try:
         _update_job(job_id, status="extracting", progress=2, stage="Loading archived frame index...")
-        _sync_archive_index()
-        with _INDEX_LOCK:
-            entries = list(_FRAMES_BY_CAM.get(cam["id"]) or [])
+        entries = _get_index_db().get_all_camera_frames(cam["id"])
         if not entries:
             _update_job(
                 job_id,
