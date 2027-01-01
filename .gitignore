@@ -1,0 +1,15 @@
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+data/archive/
+data/maritime_archive/
+data/exports/
+data/users.json
+exports/
+sample_harbour_bridge/
+vss_demo_old_windsor/
+*.zip
+infra/terraform/.terraform/
+*.tfstate*

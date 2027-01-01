@@ -1,0 +1,21 @@
+{
+  "cameras": {
+    "9a00825c-f068-4239-adfb-f258bde9202a": {
+      "title": "Old Windsor Road (Beaumont Hills)",
+      "window": "29 Dec 2026 16:39 – 30 Dec 2026 10:41 AEDT",
+      "frames_analyzed": 540,
+      "summary": "Predominantly free-flowing with two southbound queue spikes (18:31 dusk peak and 10:41 mid-morning). Overnight moisture produced clearly reflective wet asphalt between 04:29 and 06:19 AEDT before drying by 06:56. Public buses and heavy box trucks observed; 0 crashes detected.",
+      "events": [
+        { "time": "2026-12-29T17:07:29+11:00", "label": "bus", "severity": "info", "note": "Public bus travelling northbound; sunny dry road" },
+        { "time": "2026-12-29T18:31:18+11:00", "label": "queued", "severity": "high", "note": "Multi-lane southbound queue incl. heavy white box truck & SUVs" },
+        { "time": "2026-12-29T20:27:24+11:00", "label": "night", "severity": "info", "note": "Streetlights active; headlights visible, light free-flow traffic" },
+        { "time": "2026-12-29T23:56:17+11:00", "label": "heavy_vehicle", "severity": "info", "note": "Box truck travelling northbound during light night flow" },
+        { "time": "2026-12-30T02:09:23+11:00", "label": "empty", "severity": "info", "note": "Overnight lull — 0 vehicles visible in frame" },
+        { "time": "2026-12-30T04:29:59+11:00", "label": "wet_road", "severity": "medium", "note": "Reflective wet asphalt surface visible across lanes" },
+        { "time": "2026-12-30T05:42:17+11:00", "label": "wet_road", "severity": "medium", "note": "Dawn sunrise glare behind trees; wet reflective road surface" },
+        { "time": "2026-12-30T06:56:20+11:00", "label": "bus", "severity": "info", "note": "Public bus northbound; drying pavement, minor lens flare" },
+        { "time": "2026-12-30T10:41:15+11:00", "label": "queued", "severity": "high", "note": "Multi-lane southbound queue incl. white van & box truck" }
+      ]
+    }
+  }
+}

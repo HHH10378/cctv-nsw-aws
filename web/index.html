@@ -1,0 +1,1485 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NSW Traffic Camera Explorer</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    :root {
+      --bg: #070b16;
+      --panel: rgba(15, 23, 42, 0.92);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex;
+      flex-direction: column;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 16, 32, 0.95);
+      flex-shrink: 0;
+    }
+    .brand h1 { margin: 0; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .brand p { margin: 1px 0 0; font-size: 0.76rem; color: var(--muted); }
+    .stats { display: flex; gap: 8px; flex-wrap: wrap; }
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 12px;
+      min-width: 82px;
+    }
+    .stat .val { font-size: 1.05rem; font-weight: 700; color: var(--accent); line-height: 1.1; }
+    .stat .lbl { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.65);
+      flex-shrink: 0;
+    }
+    input[type="search"], select {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      outline: none;
+    }
+    input[type="search"] { min-width: 240px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pill {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill:hover { border-color: var(--accent); }
+    .pill.active { background: var(--accent); color: #082f49; border-color: var(--accent); font-weight: 600; }
+    .layer-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 7px 20px; border-bottom: 1px solid var(--border); background: rgba(9, 14, 28, 0.8); flex-shrink: 0; font-size: 0.74rem; color: var(--muted); }
+    .layer-pill {
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.71rem;
+      cursor: pointer;
+    }
+    .layer-pill.active[data-layer="incident"] { background: rgba(239, 68, 68, 0.22); border-color: #ef4444; color: #fca5a5; }
+    .layer-pill.active[data-layer="roadwork"] { background: rgba(245, 158, 11, 0.22); border-color: #f59e0b; color: #fcd34d; }
+    .layer-pill.active[data-layer="majorevent"] { background: rgba(168, 85, 247, 0.22); border-color: #a855f7; color: #d8b4fe; }
+    .layer-pill.active[data-layer="carpark"] { background: rgba(20, 184, 166, 0.22); border-color: #14b8a6; color: #5eead4; }
+    .leaflet-popup-content-wrapper { background: #0f172a; color: #e2e8f0; border: 1px solid rgba(148,163,184,0.25); border-radius: 10px; }
+    .leaflet-popup-tip { background: #0f172a; }
+    .popup-cam-btn {
+      display: block; width: 100%; text-align: left; margin-top: 5px;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #38bdf8; border-radius: 6px; padding: 4px 8px; font-size: 0.72rem; cursor: pointer;
+    }
+    .popup-cam-btn:hover { background: rgba(56, 189, 248, 0.25); }
+    main {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 12px;
+      padding: 12px 20px;
+    }
+    @media (max-width: 1024px) {
+      body { overflow: auto; }
+      main { grid-template-columns: 1fr; min-height: auto; }
+      #map { height: 420px !important; }
+    }
+    .map-card, .grid-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    #map { flex: 1; width: 100%; background: #0b1020; }
+    .leaflet-tile-pane { filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(92%); }
+    .grid-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      padding: 12px;
+      overflow-y: auto;
+      align-content: start;
+    }
+    .card {
+      background: rgba(9, 14, 28, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .card.map-hover {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.7), 0 0 18px rgba(56, 189, 248, 0.55);
+      transform: translateY(-2px);
+      animation: card-pulse 1.1s ease-in-out infinite;
+    }
+    @keyframes card-pulse {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.75), 0 0 16px rgba(56, 189, 248, 0.45); }
+      50% { box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.95), 0 0 26px rgba(56, 189, 248, 0.8); }
+    }
+    .pulse-wrap { position: relative; width: 32px; height: 32px; pointer-events: none; }
+    .pulse-dot {
+      position: absolute; top: 50%; left: 50%; width: 12px; height: 12px;
+      margin: -6px 0 0 -6px; border-radius: 50%;
+      background: #38bdf8; border: 2px solid #ffffff;
+      box-shadow: 0 0 10px #38bdf8;
+    }
+    .pulse-ring {
+      position: absolute; top: 50%; left: 50%; width: 14px; height: 14px;
+      margin: -7px 0 0 -7px; border-radius: 50%;
+      border: 2.5px solid #38bdf8;
+      animation: map-pulse-ring 1.15s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+    @keyframes map-pulse-ring {
+      0% { transform: scale(0.8); opacity: 1; }
+      100% { transform: scale(3.2); opacity: 0; }
+    }
+    .card-img-wrap { position: relative; }
+    .card img {
+      width: 100%;
+      height: 128px;
+      object-fit: cover;
+      display: block;
+      background: #0f172a;
+    }
+    .frame-pill {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(2, 6, 23, 0.82);
+      color: var(--accent-2);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 0.65rem;
+      font-weight: 600;
+    }
+    .pause-btn {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(2, 6, 23, 0.82);
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pause-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .card.paused img { opacity: 0.45; filter: grayscale(70%); }
+    .card.paused .pause-btn { background: rgba(245, 158, 11, 0.25); border-color: var(--amber); color: var(--amber); }
+    .star-btn {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      background: rgba(2, 6, 23, 0.82);
+      color: var(--muted);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 0.78rem;
+      line-height: 1.1;
+      cursor: pointer;
+    }
+    .star-btn:hover { border-color: #facc15; color: #facc15; }
+    .card.starred { border-color: rgba(250, 204, 21, 0.55); }
+    .card.starred .star-btn { background: rgba(250, 204, 21, 0.2); border-color: #facc15; color: #facc15; }
+    .card .meta { padding: 8px 10px; }
+    .card .title { font-size: 0.82rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card .desc { font-size: 0.71rem; color: var(--muted); margin: 3px 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card .coords { font-size: 0.68rem; color: #64748b; margin-bottom: 5px; font-variant-numeric: tabular-nums; }
+    .badges { display: flex; flex-wrap: wrap; gap: 4px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .badge.dir { background: rgba(245, 158, 11, 0.14); color: var(--amber); border-color: rgba(245, 158, 11, 0.3); }
+    .badge.arch { background: rgba(34, 197, 94, 0.14); color: var(--accent-2); border-color: rgba(34, 197, 94, 0.3); }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.86);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 960px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-main-img { width: 100%; max-height: 440px; object-fit: contain; background: #020617; display: block; }
+    .modal-body { padding: 16px 20px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+    .modal-head h2 { margin: 0; font-size: 1.18rem; }
+    .close-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 12px;
+      cursor: pointer;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .meta-cell {
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .meta-cell .k { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .meta-cell .v { font-size: 0.8rem; color: var(--text); margin-top: 2px; word-break: break-all; }
+    .strip-section h3 { margin: 12px 0 8px; font-size: 0.85rem; color: var(--muted); }
+    .strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
+    .thumb {
+      flex-shrink: 0;
+      width: 140px;
+      background: #020617;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .thumb.active { border-color: var(--accent); }
+    .thumb img { width: 100%; height: 78px; object-fit: cover; display: block; }
+    .thumb .cap { padding: 4px 6px; font-size: 0.64rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tabs { display: flex; gap: 6px; margin-right: 6px; }
+    .tab-btn {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: #082f49; border-color: var(--accent); }
+    #maritimeView {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px 20px;
+      display: none;
+    }
+    #maritimeView.active { display: block; }
+    .maritime-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .m-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .m-card h3 { margin: 0; font-size: 0.95rem; }
+    .m-preview {
+      width: 100%;
+      height: 185px;
+      border: 0;
+      border-radius: 8px;
+      background: #020617;
+      overflow: hidden;
+    }
+    .m-card .m-actions { display: flex; gap: 8px; margin-top: auto; }
+    .m-btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.75rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: rgba(30, 41, 59, 0.75);
+    }
+    .m-btn.primary { background: rgba(56, 189, 248, 0.18); border-color: rgba(56, 189, 248, 0.45); color: var(--accent); }
+    body.embed-genetec header { padding: 6px 12px; }
+    body.embed-genetec header .brand p { display: none; }
+    body.embed-genetec .controls { padding: 6px 12px; }
+    body.embed-genetec .layer-bar { padding: 4px 12px; }
+    body.embed-genetec main { padding: 8px 12px; gap: 8px; }
+    .exports-drawer {
+      position: fixed; right: 18px; bottom: 18px; width: 340px; max-height: 420px;
+      background: #0f172a; border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 12px;
+      box-shadow: 0 12px 36px rgba(2, 6, 23, 0.8); z-index: 2500;
+      display: none; flex-direction: column; overflow: hidden;
+    }
+    .exports-drawer.open { display: flex; }
+    .exports-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 14px; border-bottom: 1px solid var(--border);
+      font-size: 0.82rem; font-weight: 600;
+    }
+    .exports-list { padding: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+    .exp-item {
+      background: rgba(2, 6, 23, 0.65); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; font-size: 0.75rem;
+    }
+    .exp-title { font-weight: 600; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .exp-stage { color: var(--muted); font-size: 0.7rem; margin-bottom: 5px; }
+    .prog-track { width: 100%; height: 6px; background: rgba(148,163,184,0.2); border-radius: 999px; overflow: hidden; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #22c55e); transition: width 0.25s ease; }
+    .exp-dl {
+      display: inline-block; margin-top: 6px; padding: 3px 9px; border-radius: 6px;
+      background: rgba(34, 197, 94, 0.18); border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #4ade80; text-decoration: none; font-size: 0.72rem; font-weight: 600;
+    }
+    .login-overlay {
+      position: fixed; inset: 0; background: #020617; z-index: 9000;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .login-overlay.open { display: flex; }
+    .login-card {
+      width: 100%; max-width: 380px; background: #0f172a;
+      border: 1px solid var(--border); border-radius: 14px; padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    .login-card h2 { margin: 0 0 6px; font-size: 1.15rem; }
+    .login-card p { margin: 0 0 16px; font-size: 0.82rem; color: var(--muted); }
+    .login-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+    .login-field label { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .login-field input, .admin-input, .admin-select {
+      padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: #020617; color: #f8fafc; font-size: 0.86rem;
+    }
+    .login-submit {
+      width: 100%; padding: 9px 14px; border-radius: 8px; border: 1px solid rgba(56,189,248,0.5);
+      background: rgba(56,189,248,0.2); color: #38bdf8; font-weight: 600; cursor: pointer;
+    }
+    .admin-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 12px; }
+    .admin-table th, .admin-table td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    .admin-table th { color: var(--muted); font-size: 0.7rem; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <div class="login-overlay" id="loginOverlay">
+    <form class="login-card" id="loginForm">
+      <h2>NSW Traffic Camera Explorer</h2>
+      <p>Sign in with your username and password to access live feeds and archived frames.</p>
+      <div class="login-field">
+        <label for="loginUsername">Username</label>
+        <input id="loginUsername" type="text" autocomplete="username" required />
+      </div>
+      <div class="login-field">
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" required />
+      </div>
+      <div id="loginError" style="color:#f87171;font-size:0.78rem;margin-bottom:10px;min-height:16px;"></div>
+      <button class="login-submit" type="submit">Sign In</button>
+    </form>
+  </div>
+
+  <div class="modal-backdrop" id="adminModalBackdrop" style="z-index:3500;">
+    <div class="modal" style="max-width:720px;width:100%;">
+      <div class="modal-body">
+        <div class="modal-head">
+          <div>
+            <h2>User Access Management (Admin)</h2>
+            <p style="margin:4px 0 0;font-size:0.8rem;color:var(--muted);">Create, disable, reset passwords, or remove user accounts. Regular users cannot see this panel.</p>
+          </div>
+          <button class="close-btn" id="closeAdminModal" type="button">Close</button>
+        </div>
+        <form id="adminCreateForm" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center;">
+          <input class="admin-input" id="newUsername" placeholder="Username" required style="flex:1;min-width:130px;" />
+          <input class="admin-input" id="newPassword" type="password" placeholder="Password (min 6 chars)" required style="flex:1;min-width:150px;" />
+          <select class="admin-select" id="newRole">
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+          </select>
+          <button class="close-btn" type="submit" style="border-color:rgba(34,197,94,0.55);color:#4ade80;">+ Add User</button>
+        </form>
+        <div id="adminMsg" style="margin-top:8px;font-size:0.78rem;color:#94a3b8;min-height:16px;"></div>
+        <table class="admin-table">
+          <thead>
+            <tr><th>Username</th><th>Role</th><th>Status</th><th>Last Login</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="adminUsersBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="brand">
+      <h1>NSW Traffic Camera Explorer</h1>
+      <p>Interactive map, live feeds &amp; SHA-256 verified archive browser</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="val" id="stat-total">0</div><div class="lbl">Cameras</div></div>
+      <div class="stat"><div class="val" id="stat-regions">0</div><div class="lbl">Regions</div></div>
+      <div class="stat"><div class="val" id="stat-archived">0</div><div class="lbl">Frames</div></div>
+      <button class="close-btn" id="adminToggleBtn" type="button" style="display:none;border-color:rgba(245,158,11,0.55);color:#fbbf24;">Admin Users</button>
+      <button class="close-btn" id="logoutBtn" type="button" style="display:none;border-color:rgba(148,163,184,0.4);color:#cbd5e1;">Sign Out</button>
+      <div class="stat"><div class="val" id="stat-shown">0</div><div class="lbl">Showing</div></div>
+      <div class="stat"><div class="val" id="stat-genetec" style="font-size:0.86rem;color:#94a3b8;">Standalone</div><div class="lbl">Genetec</div></div>
+      <button class="stat" id="exportsToggleBtn" type="button" style="cursor:pointer;text-align:left;">
+        <div class="val" id="stat-exports" style="font-size:0.88rem;color:#4ade80;">0</div>
+        <div class="lbl">Exports</div>
+      </button>
+    </div>
+  </header>
+
+  <section class="controls">
+    <div class="tabs">
+      <button class="tab-btn active" id="tabTraffic">Traffic (253)</button>
+      <button class="tab-btn" id="tabMaritime">Maritime (23)</button>
+    </div>
+    <input type="search" id="search" placeholder="Search camera title, view, direction, or ID..." />
+    <select id="mode">
+      <option value="all">All Cameras (Live Feed)</option>
+      <option value="starred">Starred / Pinned Only</option>
+      <option value="archived">Archived Frames Only</option>
+    </select>
+    <select id="dateFilter">
+      <option value="all">All Dates</option>
+    </select>
+    <div class="pills" id="regionPills"></div>
+  </section>
+
+  <section class="layer-bar" id="layerBar">
+    <span>Layers:</span>
+    <button class="layer-pill active" data-layer="incident" id="layerIncident">Incidents (0)</button>
+    <button class="layer-pill" data-layer="roadwork" id="layerRoadwork">Roadworks (0)</button>
+    <button class="layer-pill" data-layer="majorevent" id="layerEvent">Major Events (0)</button>
+    <button class="layer-pill" data-layer="carpark" id="layerCarpark">Park&amp;Ride (0)</button>
+  </section>
+
+  <main>
+    <div class="map-card">
+      <div id="map"></div>
+    </div>
+    <div class="grid-card">
+      <div class="grid-header">
+        <span id="gridCount">0 cameras</span>
+        <span>Click any card or pin for full metadata &amp; captured frames</span>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </main>
+
+  <section id="maritimeView">
+    <div class="maritime-grid" id="maritimeGrid"></div>
+  </section>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <img class="modal-main-img" id="modalImg" src="" alt="" />
+      <div class="modal-body">
+        <div class="modal-head">
+          <div>
+            <h2 id="modalTitle"></h2>
+            <p id="modalView" style="margin:4px 0 0;font-size:0.84rem;color:var(--muted);"></p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <button class="close-btn" id="modalExportBtn" type="button" style="border-color:rgba(34,197,94,0.5);color:#4ade80;">↓ Clearance Pack (ZIP+MP4)</button>
+            <button class="close-btn" id="modalExportFramesToggle" type="button" style="border-color:rgba(168,85,247,0.55);color:#c084fc;">📁 Export Frames (EXIF)</button>
+            <button class="close-btn" id="modalBookmarkBtn" type="button" style="border-color:rgba(56,189,248,0.5);color:#38bdf8;">+ Genetec Bookmark</button>
+            <button class="close-btn" id="modalStarBtn" type="button">☆ Star</button>
+            <button class="close-btn" id="closeModal">Close</button>
+          </div>
+        </div>
+        <div id="bookmarkStatus" style="display:none;margin:8px 0 0;font-size:0.78rem;color:#94a3b8;"></div>
+        <div id="exportFramesPanel" style="display:none;margin:10px 0 0;padding:12px;border:1px solid rgba(168,85,247,0.35);background:rgba(168,85,247,0.08);border-radius:10px;">
+          <div style="font-size:0.72rem;color:#c084fc;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">
+            Export All Archived Frames as Individual EXIF-Tagged JPEGs
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <input id="exportDirInput" type="text" placeholder="Destination folder path..." style="flex:1;min-width:240px;padding:7px 10px;border-radius:8px;border:1px solid var(--border);background:#020617;color:#f8fafc;font-size:0.82rem;font-family:monospace;" />
+            <button class="close-btn" id="exportBrowseBtn" type="button" style="border-color:rgba(148,163,184,0.45);">Browse…</button>
+            <button class="close-btn" id="exportRunBtn" type="button" style="border-color:rgba(168,85,247,0.65);color:#e9d5ff;background:rgba(168,85,247,0.2);">Export All Frames</button>
+          </div>
+          <div id="exportFramesStatus" style="margin-top:8px;font-size:0.78rem;color:#cbd5e1;"></div>
+        </div>
+        <div id="vssBox" style="display:none;margin:10px 0;padding:10px 12px;border:1px solid rgba(56,189,248,0.35);background:rgba(56,189,248,0.08);border-radius:10px;">
+          <div style="font-size:0.7rem;color:#38bdf8;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">VSS Summary</div>
+          <div id="vssText" style="font-size:0.8rem;color:#e2e8f0;margin:4px 0 8px;"></div>
+          <div id="vssEvents" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+        </div>
+        <div class="meta-grid" id="modalMetaGrid"></div>
+        <div class="strip-section">
+          <h3 id="stripHeading">Captured Frames</h3>
+          <div class="strip" id="modalStrip"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="exports-drawer" id="exportsDrawer">
+    <div class="exports-head">
+      <span>Persistent Exports</span>
+      <button class="close-btn" id="closeExportsBtn" type="button" style="padding:2px 8px;font-size:0.72rem;">Hide</button>
+    </div>
+    <div class="exports-list" id="exportsList">
+      <div style="color:var(--muted);font-size:0.76rem;">No exports yet. Click "Clearance Pack (ZIP+MP4)" on any camera.</div>
+    </div>
+  </div>
+
+  <script>
+    const COLORS = {
+      SYD_MET: '#38bdf8',
+      SYD_NORTH: '#22c55e',
+      SYD_SOUTH: '#f59e0b',
+      SYD_WEST: '#a855f7',
+      REG_NORTH: '#fb7185',
+      REG_SOUTH: '#14b8a6',
+      REG_WEST: '#f97316',
+      'Regional North': '#eab308',
+    };
+
+    const map = L.map('map').setView([-33.8688, 151.2093], 8);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19,
+    }).addTo(map);
+    const markerLayer = L.layerGroup().addTo(map);
+    const hazardLayers = {
+      incident: L.layerGroup().addTo(map),
+      roadwork: L.layerGroup(),
+      majorevent: L.layerGroup(),
+      carpark: L.layerGroup(),
+    };
+    let activeLayers = new Set(['incident']);
+    let camerasById = new Map();
+    let vssByCam = {};
+
+    let cameras = [];
+    let archiveSummaryByCam = new Map();
+    let totalFrames = 0;
+    let activeRegion = 'ALL';
+    const pausedIds = new Set();
+    const starredIds = new Set(JSON.parse(localStorage.getItem('nsw_cam_starred') || '[]'));
+    function saveStarred() {
+      localStorage.setItem('nsw_cam_starred', JSON.stringify(Array.from(starredIds)));
+    }
+
+    function frameUrl(entry) {
+      return `/api/frame?bundle=${encodeURIComponent(entry.bundle_file)}&offset=${entry.byte_offset}&length=${entry.byte_length}`;
+    }
+
+    function fmtTime(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      return isNaN(d) ? iso : d.toLocaleString();
+    }
+
+    function renderMetaGrid(cam, arch) {
+      const cells = [
+        ['Camera ID', cam.id],
+        ['Region', cam.region],
+        ['Direction', cam.direction || 'N/A'],
+        ['GPS Coordinates', `${cam.lat.toFixed(5)}, ${cam.lon.toFixed(5)}`],
+        ['Source', arch ? 'Archived Bundle (.bin)' : 'Live Feed (TfNSW)'],
+        ['Captured At', arch ? fmtTime(arch.captured_at) : 'Live'],
+      ];
+      if (arch) {
+        cells.push(['Size', `${(arch.size_bytes / 1024).toFixed(1)} KB`]);
+        cells.push(['CloudFront PoP', arch.cf_pop || '—']);
+        cells.push(['SHA-256', arch.sha256 || '—']);
+      }
+      document.getElementById('modalMetaGrid').innerHTML = cells
+        .map(([k, v]) => `<div class="meta-cell"><div class="k">${k}</div><div class="v">${v}</div></div>`)
+        .join('');
+    }
+
+    let modalItems = [];
+    let modalCam = null;
+    let modalIdx = 0;
+
+    function selectModalFrame(idx) {
+      if (!modalItems.length) return;
+      modalIdx = Math.max(0, Math.min(modalItems.length - 1, idx));
+      const item = modalItems[modalIdx];
+      document.getElementById('modalImg').src = item.src;
+      renderMetaGrid(modalCam, item.arch);
+      const strip = document.getElementById('modalStrip');
+      const thumbs = strip.querySelectorAll('.thumb');
+      thumbs.forEach((t, i) => t.classList.toggle('active', i === modalIdx));
+      if (thumbs[modalIdx]) {
+        thumbs[modalIdx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+
+    function updateModalStarBtn() {
+      const btn = document.getElementById('modalStarBtn');
+      if (!btn || !modalCam) return;
+      const isStarred = starredIds.has(modalCam.id);
+      btn.textContent = isStarred ? '★ Starred' : '☆ Star';
+      btn.style.borderColor = isStarred ? '#facc15' : '';
+      btn.style.color = isStarred ? '#facc15' : '';
+    }
+
+    function openModal(cam) {
+      const summary = archiveSummaryByCam.get(cam.id) || { count: 0, latest: null };
+      modalCam = cam;
+      modalOffset = 0;
+      modalLoadedFrames = [];
+      modalHasOlder = false;
+
+      document.getElementById('modalTitle').textContent = cam.title;
+      document.getElementById('modalView').textContent = cam.view || 'No view description available.';
+      document.getElementById('bookmarkStatus').style.display = 'none';
+      const expPanel = document.getElementById('exportFramesPanel');
+      const expStatus = document.getElementById('exportFramesStatus');
+      const expInput = document.getElementById('exportDirInput');
+      const expRunBtn = document.getElementById('exportRunBtn');
+      if (expPanel && expInput && expRunBtn) {
+        expPanel.style.display = 'none';
+        const slug = (cam.title || cam.id || 'camera').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'camera';
+        const baseRoot = window.__defaultExportRoot || 'exports';
+        const sep = baseRoot.includes('\\') ? '\\' : '/';
+        expInput.value = `${baseRoot}${sep}${slug}`;
+        expRunBtn.textContent = `Export All (${summary.count} frames)`;
+        expRunBtn.disabled = summary.count === 0;
+        expStatus.textContent = summary.count
+          ? `Files will be named ${slug}_yyyymmddHHMMSS.jpg with full EXIF metadata (GPS, timestamps, camera info, SHA-256).`
+          : 'No archived frames available for this camera yet.';
+      }
+      updateModalStarBtn();
+
+      // Open instantly with latest frame while fetching the 120-frame window on demand
+      modalItems = [
+        ...(summary.latest ? [{ label: `Latest · ${fmtTime(summary.latest.captured_at)}`, src: frameUrl(summary.latest), arch: summary.latest }] : []),
+        { label: 'Live Feed (Now)', src: cam.url, arch: null },
+      ];
+      const strip = document.getElementById('modalStrip');
+      strip.innerHTML = '';
+      document.getElementById('stripHeading').textContent =
+        `Loading recent frames (${summary.count} archived total)...`;
+      document.getElementById('modalBackdrop').classList.add('open');
+      selectModalFrame(0);
+
+      loadModalFramesPage(cam, 0, false);
+    }
+
+    let modalOffset = 0;
+    let modalLoadedFrames = [];
+    let modalHasOlder = false;
+
+    async function loadModalFramesPage(cam, offset, prepend) {
+      try {
+        const res = await fetch(`/api/camera/frames?cam_id=${encodeURIComponent(cam.id)}&limit=120&offset=${offset}`).then(r => r.json());
+        if (!modalCam || modalCam.id !== cam.id) return;
+        const pageFrames = res.frames || [];
+        modalLoadedFrames = prepend ? [...pageFrames, ...modalLoadedFrames] : pageFrames;
+        modalHasOlder = !!res.has_older;
+        modalOffset = offset + pageFrames.length;
+        const total = res.total || modalLoadedFrames.length;
+        const startNumber = Math.max(1, total - modalLoadedFrames.length + 1);
+
+        modalItems = [
+          ...modalLoadedFrames.map((f, i) => ({
+            label: `Frame #${startNumber + i} · ${fmtTime(f.captured_at)}`,
+            src: frameUrl(f),
+            arch: f,
+          })),
+          { label: 'Live Feed (Now)', src: cam.url, arch: null },
+        ];
+
+        const vssBox = document.getElementById('vssBox');
+        const vss = vssByCam[cam.id];
+        if (vss && vss.summary) {
+          vssBox.style.display = 'block';
+          document.getElementById('vssText').textContent = `${vss.summary} (${vss.frames_analyzed} frames analyzed · ${vss.window})`;
+          const evWrap = document.getElementById('vssEvents');
+          evWrap.innerHTML = '';
+          (vss.events || []).forEach(ev => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'pill';
+            const col = ev.severity === 'high' ? '#fca5a5' : ev.severity === 'medium' ? '#fcd34d' : '#7dd3fc';
+            btn.style.color = col;
+            btn.textContent = `${ev.label} · ${new Date(ev.time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+            btn.title = ev.note || '';
+            btn.onclick = () => {
+              const targetMs = new Date(ev.time).getTime();
+              let bestIdx = 0, bestDiff = Infinity;
+              modalLoadedFrames.forEach((f, i) => {
+                const diff = Math.abs(new Date(f.captured_at).getTime() - targetMs);
+                if (diff < bestDiff) { bestDiff = diff; bestIdx = i; }
+              });
+              selectModalFrame(bestIdx);
+            };
+            evWrap.appendChild(btn);
+          });
+        } else {
+          vssBox.style.display = 'none';
+        }
+
+        const strip = document.getElementById('modalStrip');
+        strip.innerHTML = '';
+        document.getElementById('stripHeading').textContent =
+          `Captured Frames (showing ${modalLoadedFrames.length} of ${total} archived: oldest left -> newest right) + Live Feed — scroll mouse wheel to scrub`;
+
+        if (modalHasOlder) {
+          const olderBtn = document.createElement('button');
+          olderBtn.type = 'button';
+          olderBtn.className = 'thumb';
+          olderBtn.style.cssText = 'display:flex;align-items:center;justify-content:center;color:#38bdf8;font-size:0.75rem;font-weight:600;padding:8px;text-align:center;';
+          olderBtn.textContent = `← Load Older (+120)`;
+          olderBtn.onclick = () => loadModalFramesPage(cam, modalOffset, true);
+          strip.appendChild(olderBtn);
+        }
+
+        const targetIdx = prepend ? pageFrames.length : (modalLoadedFrames.length ? modalLoadedFrames.length - 1 : 0);
+        modalItems.forEach((item, idx) => {
+          const div = document.createElement('div');
+          div.className = 'thumb' + (idx === targetIdx ? ' active' : '');
+          div.innerHTML = `<img src="${item.src}" loading="lazy" alt="${item.label}" /><div class="cap">${item.label}</div>`;
+          div.onclick = () => selectModalFrame(idx);
+          strip.appendChild(div);
+        });
+
+        selectModalFrame(targetIdx);
+      } catch (err) {
+        document.getElementById('stripHeading').textContent = `Failed to load frames: ${err}`;
+      }
+    }
+
+    document.getElementById('modalBackdrop').addEventListener('wheel', (e) => {
+      if (!document.getElementById('modalBackdrop').classList.contains('open')) return;
+      if (!modalItems.length) return;
+      e.preventDefault();
+      const step = e.deltaY > 0 || e.deltaX > 0 ? 1 : -1;
+      selectModalFrame(modalIdx + step);
+    }, { passive: false });
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('modalBackdrop').classList.contains('open')) return;
+      if (e.key === 'ArrowRight') selectModalFrame(modalIdx + 1);
+      else if (e.key === 'ArrowLeft') selectModalFrame(modalIdx - 1);
+      else if (e.key === 'Escape') document.getElementById('modalBackdrop').classList.remove('open');
+    });
+
+    document.getElementById('modalStarBtn').onclick = () => {
+      if (!modalCam) return;
+      if (starredIds.has(modalCam.id)) starredIds.delete(modalCam.id);
+      else starredIds.add(modalCam.id);
+      saveStarred();
+      updateModalStarBtn();
+      render();
+    };
+    document.getElementById('closeModal').onclick = () => document.getElementById('modalBackdrop').classList.remove('open');
+    document.getElementById('modalBackdrop').onclick = (e) => {
+      if (e.target.id === 'modalBackdrop') e.target.classList.remove('open');
+    };
+
+    function renderPills(regions) {
+      const wrap = document.getElementById('regionPills');
+      wrap.innerHTML = '';
+      ['ALL', ...regions].forEach(r => {
+        const btn = document.createElement('button');
+        btn.className = 'pill' + (r === activeRegion ? ' active' : '');
+        btn.textContent = r;
+        btn.onclick = () => { activeRegion = r; renderPills(regions); render(); };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function render() {
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const mode = document.getElementById('mode').value;
+      const dateVal = document.getElementById('dateFilter').value;
+
+      const filtered = cameras.filter(c => {
+        if (activeRegion !== 'ALL' && c.region !== activeRegion) return false;
+        const summary = archiveSummaryByCam.get(c.id);
+        const fCount = summary ? summary.count : 0;
+        if (mode === 'starred' && !starredIds.has(c.id)) return false;
+        if (mode === 'archived' && fCount === 0) return false;
+        if (dateVal !== 'all') {
+          if (!summary || !summary.latest || !summary.latest.captured_at.startsWith(dateVal)) return false;
+        }
+        if (q) {
+          const hay = `${c.title} ${c.view} ${c.direction} ${c.id} ${c.region}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => (starredIds.has(b.id) ? 1 : 0) - (starredIds.has(a.id) ? 1 : 0));
+
+      document.getElementById('stat-shown').textContent = filtered.length;
+      document.getElementById('gridCount').textContent = `${filtered.length} camera${filtered.length === 1 ? '' : 's'}`;
+
+      markerLayer.clearLayers();
+      const markersById = new Map();
+      const cardsById = new Map();
+      let pulseMarker = null;
+
+      function showPulse(cam, openTip) {
+        if (pulseMarker) {
+          map.removeLayer(pulseMarker);
+          pulseMarker = null;
+        }
+        if (!cam) return;
+        const icon = L.divIcon({
+          className: '',
+          html: '<div class="pulse-wrap"><div class="pulse-ring"></div><div class="pulse-dot"></div></div>',
+          iconSize: [32, 32],
+          iconAnchor: [16, 16],
+        });
+        pulseMarker = L.marker([cam.lat, cam.lon], { icon, interactive: false, zIndexOffset: 1000 }).addTo(map);
+        if (openTip) {
+          const m = markersById.get(cam.id);
+          if (m) m.openTooltip();
+        }
+      }
+
+      function clearPulse(camId) {
+        if (pulseMarker) {
+          map.removeLayer(pulseMarker);
+          pulseMarker = null;
+        }
+        if (camId) {
+          const m = markersById.get(camId);
+          if (m) m.closeTooltip();
+        }
+      }
+
+      filtered.forEach(c => {
+        const summary = archiveSummaryByCam.get(c.id);
+        const fCount = summary ? summary.count : 0;
+        const hasArch = fCount > 0;
+        const m = L.circleMarker([c.lat, c.lon], {
+          radius: hasArch ? 7 : 5,
+          fillColor: COLORS[c.region] || '#38bdf8',
+          color: hasArch ? '#22c55e' : '#0f172a',
+          weight: hasArch ? 2 : 1,
+          fillOpacity: 0.92,
+        });
+        m.bindTooltip(`${c.title} (${c.region})${hasArch ? ` · ${fCount} frame(s)` : ''}`);
+        m.on('mouseover', () => {
+          showPulse(c, false);
+          const cardEl = cardsById.get(c.id);
+          if (cardEl) {
+            cardEl.classList.add('map-hover');
+            cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+        m.on('mouseout', () => {
+          clearPulse(null);
+          const cardEl = cardsById.get(c.id);
+          if (cardEl) cardEl.classList.remove('map-hover');
+        });
+        m.on('click', () => openModal(c));
+        m.addTo(markerLayer);
+        markersById.set(c.id, m);
+      });
+
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '';
+      filtered.slice(0, 80).forEach(c => {
+        const summary = archiveSummaryByCam.get(c.id);
+        const fCount = summary ? summary.count : 0;
+        const latest = summary ? summary.latest : null;
+        const src = (mode === 'archived' && latest) ? frameUrl(latest) : c.url;
+        const isPaused = pausedIds.has(c.id);
+        const isStarred = starredIds.has(c.id);
+        const card = document.createElement('div');
+        card.className = 'card' + (isPaused ? ' paused' : '') + (isStarred ? ' starred' : '');
+        card.innerHTML = `
+          <div class="card-img-wrap">
+            <img src="${src}" loading="lazy" alt="${c.title}" />
+            <button class="pause-btn" type="button">${isPaused ? 'Resume' : 'Pause'}</button>
+            <button class="star-btn" type="button" title="${isStarred ? 'Unpin camera' : 'Star / Pin camera'}">${isStarred ? '★' : '☆'}</button>
+            ${fCount ? `<span class="frame-pill">${fCount} archived</span>` : ''}
+          </div>
+          <div class="meta">
+            <div class="title">${c.title}</div>
+            <div class="desc">${c.view || 'No view description'}</div>
+            <div class="coords">${c.lat.toFixed(4)}, ${c.lon.toFixed(4)}${latest ? ` · ${(latest.size_bytes/1024).toFixed(0)} KB` : ''}</div>
+            <div class="badges">
+              <span class="badge">${c.region}</span>
+              ${c.direction ? `<span class="badge dir">${c.direction}</span>` : ''}
+              ${latest ? `<span class="badge arch">Verified</span>` : ''}
+            </div>
+          </div>
+        `;
+        card.querySelector('.pause-btn').onclick = (e) => {
+          e.stopPropagation();
+          if (pausedIds.has(c.id)) {
+            pausedIds.delete(c.id);
+          } else {
+            pausedIds.add(c.id);
+          }
+          render();
+        };
+        card.querySelector('.star-btn').onclick = (e) => {
+          e.stopPropagation();
+          if (starredIds.has(c.id)) {
+            starredIds.delete(c.id);
+          } else {
+            starredIds.add(c.id);
+          }
+          saveStarred();
+          render();
+        };
+        card.addEventListener('mouseenter', () => showPulse(c, true));
+        card.addEventListener('mouseleave', () => clearPulse(c.id));
+        card.onclick = () => openModal(c);
+        cardsById.set(c.id, card);
+        grid.appendChild(card);
+      });
+    }
+
+    async function init() {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('embed') === 'genetec') {
+        document.body.classList.add('embed-genetec');
+      }
+      const reqRegion = urlParams.get('region');
+      if (reqRegion) activeRegion = reqRegion;
+      const reqCamId = urlParams.get('cam_id');
+
+      const [camRes, archRes, hazRes, cpRes, vssRes, genRes] = await Promise.all([
+        fetch('/api/cameras').then(r => r.json()),
+        fetch('/api/archive/summary').then(r => r.json()),
+        fetch('/api/hazards').then(r => r.json()).catch(() => ({ counts: {}, hazards: [] })),
+        fetch('/api/carparks').then(r => r.json()).catch(() => ({ count: 0, carparks: [] })),
+        fetch('/api/vss').then(r => r.json()).catch(() => ({ cameras: {} })),
+        fetch('/api/genetec/status').then(r => r.json()).catch(() => ({ mode: 'disabled' })),
+      ]);
+      const genEl = document.getElementById('stat-genetec');
+      if (genEl) {
+        const mode = genRes.mode || 'disabled';
+        genEl.textContent = mode === 'connected' ? 'Connected' : mode === 'offline' ? 'Offline' : 'Standalone';
+        genEl.style.color = mode === 'connected' ? '#4ade80' : mode === 'offline' ? '#f87171' : '#94a3b8';
+      }
+      vssByCam = (vssRes && vssRes.cameras) || {};
+      cameras = camRes.cameras || [];
+      camerasById = new Map(cameras.map(c => [c.id, c]));
+      archiveSummaryByCam = new Map(Object.entries((archRes && archRes.cameras) || {}));
+      totalFrames = (archRes && archRes.total_frames) || 0;
+      const dateSel = document.getElementById('dateFilter');
+      ((archRes && archRes.dates) || []).forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d; opt.textContent = d;
+        dateSel.appendChild(opt);
+      });
+      const regions = Array.from(new Set(cameras.map(c => c.region))).sort();
+      document.getElementById('stat-total').textContent = cameras.length;
+      document.getElementById('stat-regions').textContent = regions.length;
+      document.getElementById('stat-archived').textContent = totalFrames;
+      renderPills(regions);
+      render();
+      renderDataLayers(hazRes, cpRes);
+      pollExports();
+      if (reqCamId && camerasById.has(reqCamId)) {
+        openModal(camerasById.get(reqCamId));
+      }
+      setTimeout(() => map.invalidateSize(), 150);
+    }
+
+    document.getElementById('modalBookmarkBtn').onclick = async () => {
+      if (!modalCam) return;
+      const item = modalItems[modalIdx] || {};
+      const arch = item.arch || null;
+      const st = document.getElementById('bookmarkStatus');
+      st.style.display = 'block';
+      st.style.color = '#94a3b8';
+      st.textContent = 'Sending bookmark to Genetec Security Center...';
+      try {
+        const res = await fetch('/api/genetec/bookmark', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            camera_id: modalCam.id,
+            timestamp: arch ? arch.captured_at : new Date().toISOString(),
+            sha256: arch ? arch.sha256 : '',
+            message: `${modalCam.title} (${item.label || 'Live'})`,
+          }),
+        }).then(r => r.json());
+        if (res.ok) {
+          st.style.color = '#4ade80';
+          st.textContent = 'Bookmark created on Genetec camera timeline.';
+        } else {
+          st.style.color = '#fcd34d';
+          st.textContent = res.message || res.error || 'Genetec Web SDK not connected.';
+        }
+      } catch (err) {
+        st.style.color = '#f87171';
+        st.textContent = 'Failed to reach bookmark endpoint.';
+      }
+    };
+
+    function renderDataLayers(hazRes, cpRes) {
+      const counts = hazRes.counts || {};
+      document.getElementById('layerIncident').textContent = `Incidents (${counts.incident || 0})`;
+      document.getElementById('layerRoadwork').textContent = `Roadworks (${counts.roadwork || 0})`;
+      document.getElementById('layerEvent').textContent = `Major Events (${counts.majorevent || 0})`;
+      document.getElementById('layerCarpark').textContent = `Park&Ride (${(cpRes.carparks || []).length})`;
+
+      const colorMap = { incident: '#ef4444', roadwork: '#f59e0b', majorevent: '#a855f7' };
+      Object.values(hazardLayers).forEach(lg => lg.clearLayers());
+
+      (hazRes.hazards || []).forEach(h => {
+        const lg = hazardLayers[h.kind];
+        if (!lg) return;
+        const m = L.circleMarker([h.lat, h.lon], {
+          radius: h.kind === 'incident' ? 8 : 6,
+          fillColor: colorMap[h.kind] || '#ef4444',
+          color: '#fff',
+          weight: 1.5,
+          fillOpacity: 0.9,
+        });
+        const camsHtml = (h.nearest_cameras || []).map(nc =>
+          `<button class="popup-cam-btn" data-cam-id="${nc.id}">View ${nc.title} (${nc.distance_km} km)</button>`
+        ).join('');
+        m.bindPopup(
+          `<div style="min-width:210px;font-size:0.78rem;">` +
+          `<div style="font-weight:700;color:${colorMap[h.kind] || '#ef4444'};text-transform:uppercase;font-size:0.65rem;">${h.category}</div>` +
+          `<div style="font-weight:600;margin:2px 0 4px;">${h.headline}</div>` +
+          (h.road ? `<div style="color:#94a3b8;">Road: ${h.road}</div>` : '') +
+          (h.advice ? `<div style="color:#cbd5e1;margin-top:3px;">${h.advice}</div>` : '') +
+          (h.expected_delay ? `<div style="color:#fcd34d;margin-top:3px;">Delay: ${h.expected_delay}</div>` : '') +
+          (camsHtml ? `<div style="margin-top:6px;border-top:1px solid rgba(148,163,184,0.2);padding-top:5px;"><div style="color:#94a3b8;font-size:0.66rem;">Nearest Cameras:</div>${camsHtml}</div>` : '') +
+          `</div>`
+        );
+        m.on('popupopen', (ev) => {
+          const el = ev.popup.getElement();
+          el.querySelectorAll('.popup-cam-btn').forEach(btn => {
+            btn.onclick = () => {
+              const cam = camerasById.get(btn.getAttribute('data-cam-id'));
+              if (cam) { map.closePopup(); openModal(cam); }
+            };
+          });
+        });
+        m.addTo(lg);
+      });
+
+      (cpRes.carparks || []).forEach(cp => {
+        const m = L.circleMarker([cp.lat, cp.lon], {
+          radius: 6,
+          fillColor: '#14b8a6',
+          color: '#0f172a',
+          weight: 1.5,
+          fillOpacity: 0.9,
+        });
+        const pct = cp.pct_full != null ? `${cp.pct_full}% full` : 'N/A';
+        m.bindTooltip(`${cp.name}: ${cp.occupied}/${cp.spots} (${pct})`);
+        m.bindPopup(
+          `<div style="min-width:190px;font-size:0.78rem;">` +
+          `<div style="font-weight:700;color:#5eead4;font-size:0.65rem;text-transform:uppercase;">Park&amp;Ride Live Occupancy</div>` +
+          `<div style="font-weight:600;margin:2px 0;">${cp.name}</div>` +
+          `<div style="color:#cbd5e1;">${cp.occupied} / ${cp.spots} spaces used (<strong>${pct}</strong>)</div>` +
+          `<div style="color:#94a3b8;">Available: ${cp.available ?? '—'}</div>` +
+          `</div>`
+        );
+        m.addTo(hazardLayers.carpark);
+      });
+
+      document.querySelectorAll('.layer-pill').forEach(btn => {
+        btn.onclick = () => {
+          const key = btn.getAttribute('data-layer');
+          if (activeLayers.has(key)) {
+            activeLayers.delete(key);
+            btn.classList.remove('active');
+            map.removeLayer(hazardLayers[key]);
+          } else {
+            activeLayers.add(key);
+            btn.classList.add('active');
+            hazardLayers[key].addTo(map);
+          }
+        };
+      });
+    }
+
+    document.getElementById('search').addEventListener('input', render);
+    document.getElementById('mode').addEventListener('change', render);
+    document.getElementById('dateFilter').addEventListener('change', render);
+
+    let maritimeLoaded = false;
+    document.getElementById('tabTraffic').onclick = () => {
+      document.getElementById('tabTraffic').classList.add('active');
+      document.getElementById('tabMaritime').classList.remove('active');
+      document.querySelector('main').style.display = 'grid';
+      document.getElementById('maritimeView').classList.remove('active');
+      setTimeout(() => map.invalidateSize(), 100);
+    };
+    document.getElementById('tabMaritime').onclick = async () => {
+      document.getElementById('tabMaritime').classList.add('active');
+      document.getElementById('tabTraffic').classList.remove('active');
+      document.querySelector('main').style.display = 'none';
+      document.getElementById('maritimeView').classList.add('active');
+      if (!maritimeLoaded) {
+        const res = await fetch('/api/maritime').then(r => r.json());
+        const grid = document.getElementById('maritimeGrid');
+        (res.maritime || []).forEach(m => {
+          const card = document.createElement('div');
+          card.className = 'm-card';
+          card.innerHTML = `
+            <iframe class="m-preview" src="${m.LIVE_FEED}" loading="lazy" scrolling="no" allow="autoplay" title="${m.LOCATION || 'Maritime Camera'}"></iframe>
+            <h3>${m.LOCATION || 'Maritime Camera'}</h3>
+            <span class="badge">ID #${m.WEB_CAMERA_ID ?? '—'}</span>
+            <div class="m-actions">
+              <a class="m-btn primary" href="${m.LIVE_FEED}" target="_blank" rel="noopener">Live Video</a>
+              <a class="m-btn" href="${m.LINK}" target="_blank" rel="noopener">TfNSW Page</a>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+        maritimeLoaded = true;
+      }
+    };
+    async function refreshArchive() {
+      try {
+        const archRes = await fetch('/api/archive/summary').then(r => r.json());
+        const nextTotal = (archRes && archRes.total_frames) || 0;
+        if (nextTotal === totalFrames) return;
+        archiveSummaryByCam = new Map(Object.entries((archRes && archRes.cameras) || {}));
+        totalFrames = nextTotal;
+        document.getElementById('stat-archived').textContent = totalFrames;
+        const dateSel = document.getElementById('dateFilter');
+        const curDate = dateSel.value;
+        dateSel.innerHTML = '<option value="all">All Dates</option>';
+        ((archRes && archRes.dates) || []).forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d; opt.textContent = d;
+          if (d === curDate) opt.selected = true;
+          dateSel.appendChild(opt);
+        });
+        render();
+      } catch (_) {}
+    }
+
+    let exportPollTimer = null;
+    async function pollExports() {
+      try {
+        const res = await fetch('/api/exports').then(r => r.json());
+        const jobs = res.jobs || [];
+        document.getElementById('stat-exports').textContent = jobs.length;
+        const list = document.getElementById('exportsList');
+        if (!jobs.length) {
+          list.innerHTML = '<div style="color:var(--muted);font-size:0.76rem;">No exports yet. Click "Clearance Pack (ZIP+MP4)" on any camera.</div>';
+        } else {
+          list.innerHTML = jobs.map(j => {
+            const pct = Math.max(0, Math.min(100, j.progress || 0));
+            const dl = j.status === 'done'
+              ? (j.format === 'exif_frames'
+                  ? `<div style="font-size:0.74rem;color:#4ade80;margin-top:4px;word-break:break-all;">✓ Saved to ${j.output_dir || j.filename}</div>`
+                  : `<a class="exp-dl" href="${j.download_url}">↓ Download ${j.filename}</a>`)
+              : '';
+            return `<div class="exp-item">
+              <div class="exp-title">${j.camera_title} (${j.format})</div>
+              <div class="exp-stage">${j.stage || j.status} · ${pct}%</div>
+              <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+              ${dl}
+            </div>`;
+          }).join('');
+        }
+        const active = jobs.some(j => j.status !== 'done' && j.status !== 'error');
+        if (active) {
+          if (!exportPollTimer) exportPollTimer = setInterval(pollExports, 1500);
+        } else if (exportPollTimer) {
+          clearInterval(exportPollTimer);
+          exportPollTimer = null;
+        }
+      } catch (_) {}
+    }
+
+    document.getElementById('exportsToggleBtn').onclick = () => {
+      document.getElementById('exportsDrawer').classList.toggle('open');
+      pollExports();
+    };
+    document.getElementById('closeExportsBtn').onclick = () => {
+      document.getElementById('exportsDrawer').classList.remove('open');
+    };
+    document.getElementById('modalExportBtn').onclick = async () => {
+      if (!modalCam) return;
+      document.getElementById('exportsDrawer').classList.add('open');
+      try {
+        await fetch('/api/exports', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ cam_id: modalCam.id, limit: 30, format: 'clearance' }),
+        });
+        pollExports();
+      } catch (_) {}
+    };
+
+    let currentUser = null;
+
+    async function loadAdminUsers() {
+      const tbody = document.getElementById('adminUsersBody');
+      const msg = document.getElementById('adminMsg');
+      const res = await fetch('/api/admin/users').then(r => r.json());
+      if (!res.ok) {
+        msg.style.color = '#f87171';
+        msg.textContent = res.error || 'Failed to load users';
+        return;
+      }
+      tbody.innerHTML = (res.users || []).map(u => {
+        const isSelf = currentUser && u.username === currentUser.username;
+        const badge = u.active
+          ? '<span style="color:#4ade80;">Active</span>'
+          : '<span style="color:#f87171;">Disabled</span>';
+        const last = u.last_login ? fmtTime(u.last_login) : 'Never';
+        return `<tr>
+          <td><strong>${u.username}</strong>${isSelf ? ' <span style="color:#94a3b8;font-size:0.7rem;">(you)</span>' : ''}</td>
+          <td>${u.role}</td>
+          <td>${badge}</td>
+          <td style="font-size:0.74rem;color:#94a3b8;">${last}</td>
+          <td style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="close-btn" type="button" onclick="adminResetPassword('${u.username}')">Reset PW</button>
+            ${!isSelf ? `<button class="close-btn" type="button" onclick="adminToggleActive('${u.username}', ${!u.active})">${u.active ? 'Disable' : 'Enable'}</button>` : ''}
+            ${!isSelf ? `<button class="close-btn" type="button" style="border-color:rgba(248,113,113,0.45);color:#f87171;" onclick="adminDeleteUser('${u.username}')">Delete</button>` : ''}
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    window.adminResetPassword = async (username) => {
+      const pw = prompt(`Enter new password for ${username} (min 6 characters):`);
+      if (!pw) return;
+      const msg = document.getElementById('adminMsg');
+      const res = await fetch('/api/admin/users/update', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password: pw }),
+      }).then(r => r.json());
+      msg.style.color = res.ok ? '#4ade80' : '#f87171';
+      msg.textContent = res.ok ? `Password updated for ${username}.` : (res.error || 'Error');
+      if (res.ok) loadAdminUsers();
+    };
+
+    window.adminToggleActive = async (username, active) => {
+      const msg = document.getElementById('adminMsg');
+      const res = await fetch('/api/admin/users/update', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, active }),
+      }).then(r => r.json());
+      msg.style.color = res.ok ? '#4ade80' : '#f87171';
+      msg.textContent = res.ok ? `User ${username} ${active ? 'enabled' : 'disabled'}.` : (res.error || 'Error');
+      if (res.ok) loadAdminUsers();
+    };
+
+    window.adminDeleteUser = async (username) => {
+      if (!confirm(`Delete user "${username}"? This immediately revokes their access.`)) return;
+      const msg = document.getElementById('adminMsg');
+      const res = await fetch('/api/admin/users/delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username }),
+      }).then(r => r.json());
+      msg.style.color = res.ok ? '#4ade80' : '#f87171';
+      msg.textContent = res.ok ? `Deleted user ${username}.` : (res.error || 'Error');
+      if (res.ok) loadAdminUsers();
+    };
+
+    document.getElementById('adminToggleBtn').onclick = () => {
+      document.getElementById('adminModalBackdrop').classList.add('open');
+      loadAdminUsers();
+    };
+    document.getElementById('closeAdminModal').onclick = () => {
+      document.getElementById('adminModalBackdrop').classList.remove('open');
+    };
+    document.getElementById('adminCreateForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('adminMsg');
+      const username = document.getElementById('newUsername').value.trim();
+      const password = document.getElementById('newPassword').value;
+      const role = document.getElementById('newRole').value;
+      const res = await fetch('/api/admin/users/create', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password, role }),
+      }).then(r => r.json());
+      msg.style.color = res.ok ? '#4ade80' : '#f87171';
+      msg.textContent = res.ok ? `Created ${role} "${username}".` : (res.error || 'Failed');
+      if (res.ok) {
+        document.getElementById('newUsername').value = '';
+        document.getElementById('newPassword').value = '';
+        loadAdminUsers();
+      }
+    };
+
+    document.getElementById('logoutBtn').onclick = async () => {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      location.reload();
+    };
+
+    document.getElementById('loginForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('loginError');
+      errEl.textContent = '';
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+      }).then(r => r.json());
+      if (res.ok) {
+        document.getElementById('loginOverlay').classList.remove('open');
+        await bootstrapApp();
+      } else {
+        errEl.textContent = res.error || 'Invalid username or password';
+      }
+    };
+
+    async function bootstrapApp() {
+      const me = await fetch('/api/auth/me').then(r => r.json());
+      if (me.auth_enabled && !me.authenticated) {
+        document.getElementById('loginOverlay').classList.add('open');
+        return;
+      }
+      currentUser = me.user || null;
+      if (me.auth_enabled && currentUser) {
+        const logoutBtn = document.getElementById('logoutBtn');
+        logoutBtn.style.display = 'inline-block';
+        logoutBtn.textContent = `Sign Out (${currentUser.username})`;
+        if (currentUser.role === 'admin') {
+          document.getElementById('adminToggleBtn').style.display = 'inline-block';
+        }
+      }
+      init();
+      setInterval(refreshArchive, 15000);
+    }
+
+    bootstrapApp();
+    fetch('/healthz').then(r => r.json()).then(h => {
+      if (h && h.default_export_root) window.__defaultExportRoot = h.default_export_root;
+    }).catch(() => {});
+
+    document.getElementById('modalExportFramesToggle').onclick = () => {
+      const panel = document.getElementById('exportFramesPanel');
+      panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+    };
+
+    document.getElementById('exportBrowseBtn').onclick = async () => {
+      const input = document.getElementById('exportDirInput');
+      const status = document.getElementById('exportFramesStatus');
+      status.textContent = 'Opening folder picker…';
+      try {
+        const res = await fetch('/api/pick-folder', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ initial_dir: input.value || window.__defaultExportRoot || '' }),
+        }).then(r => r.json());
+        if (res.ok && res.path) {
+          input.value = res.path;
+          status.textContent = `Selected folder: ${res.path}`;
+        } else {
+          status.textContent = 'Folder selection cancelled.';
+        }
+      } catch (err) {
+        status.textContent = `Could not open folder picker: ${err}`;
+      }
+    };
+
+    document.getElementById('exportRunBtn').onclick = async () => {
+      if (!modalCam) return;
+      const input = document.getElementById('exportDirInput');
+      const status = document.getElementById('exportFramesStatus');
+      const btn = document.getElementById('exportRunBtn');
+      const prevText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Starting…';
+      status.style.color = '#cbd5e1';
+      status.textContent = `Starting persistent EXIF export for ${modalCam.title}…`;
+      try {
+        const res = await fetch('/api/export-frames', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ camera_id: modalCam.id, output_dir: input.value.trim() }),
+        }).then(r => r.json());
+        if (res.ok && res.job) {
+          status.style.color = '#4ade80';
+          status.textContent = `Export started in background (Job ${res.job.id}) — track live progress in the Exports drawer (persists across page refreshes).`;
+          document.getElementById('exportsDrawer').classList.add('open');
+          pollExports();
+        } else {
+          status.style.color = '#f87171';
+          status.textContent = `Export failed: ${res.error || 'unknown error'}`;
+        }
+      } catch (err) {
+        status.style.color = '#f87171';
+        status.textContent = `Export request failed: ${err}`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prevText;
+      }
+    };
+
+    /* archive polling started inside bootstrapApp() after auth */
+  </script>
+</body>
+</html>

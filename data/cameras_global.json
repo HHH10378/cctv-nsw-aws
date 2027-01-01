@@ -1,0 +1,402 @@
+[
+  {
+    "id": "uk_tfl_JamCams_00002.00865",
+    "title": "A406 Billet Upass E",
+    "view": "West",
+    "direction": "",
+    "region": "London (UK)",
+    "url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00002.00865.jpg",
+    "lat": 51.60067,
+    "lon": -0.01594
+  },
+  {
+    "id": "uk_tfl_JamCams_00001.02151",
+    "title": "Romford Rd / Tennyson Rd",
+    "view": "ZOOM WEST-The Grove",
+    "direction": "",
+    "region": "London (UK)",
+    "url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.02151.jpg",
+    "lat": 51.5421,
+    "lon": 0.00524
+  },
+  {
+    "id": "uk_tfl_JamCams_00001.07450",
+    "title": "Piccadilly Circus",
+    "view": "Piccadilly Circus",
+    "direction": "",
+    "region": "London (UK)",
+    "url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.07450.jpg",
+    "lat": 51.5096,
+    "lon": -0.13484
+  },
+  {
+    "id": "uk_tfl_JamCams_00001.03675",
+    "title": "Blackheath Rd/Greenwich High Rd",
+    "view": "Zoom west - Deptford Bridge",
+    "direction": "",
+    "region": "London (UK)",
+    "url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.03675.jpg",
+    "lat": 51.4742,
+    "lon": -0.02073
+  },
+  {
+    "id": "uk_tfl_JamCams_00001.09747",
+    "title": "Edgware Way / Broadfields Ave",
+    "view": "EAST ZOOM - Kenilworth Road footbridge",
+    "direction": "",
+    "region": "London (UK)",
+    "url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.09747.jpg",
+    "lat": 51.6216,
+    "lon": -0.27384
+  },
+  {
+    "id": "uk_tfl_JamCams_00001.06600",
+    "title": "Cromwell Rd/Earls Court Rd",
+    "view": "East - A4 Cromwell Rd twds HPC",
+    "direction": "",
+    "region": "London (UK)",
+    "url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.06600.jpg",
+    "lat": 51.4946,
+    "lon": -0.1957
+  },
+  {
+    "id": "uk_tfl_JamCams_00001.08858",
+    "title": "Oxford St/Orchard St",
+    "view": "Zoom-Selfridges Ped X",
+    "direction": "",
+    "region": "London (UK)",
+    "url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.08858.jpg",
+    "lat": 51.514,
+    "lon": -0.15409
+  },
+  {
+    "id": "uk_tfl_JamCams_00001.03758",
+    "title": "A205 Tulse Hill/ Thurlow Park Rd",
+    "view": "East zoom - A205 low bridge",
+    "direction": "",
+    "region": "London (UK)",
+    "url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.03758.jpg",
+    "lat": 51.441,
+    "lon": -0.10633
+  },
+  {
+    "id": "uk_tfl_JamCams_00001.04235",
+    "title": "Horseferry Rd/Marsham St",
+    "view": "North - Marsham St twds P Sq",
+    "direction": "",
+    "region": "London (UK)",
+    "url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.04235.jpg",
+    "lat": 51.4949,
+    "lon": -0.12891
+  },
+  {
+    "id": "uk_tfl_JamCams_00001.04353",
+    "title": "George St/Wellesley Rd",
+    "view": "Zoom north - Lansdowne Road jct",
+    "direction": "",
+    "region": "London (UK)",
+    "url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.04353.jpg",
+    "lat": 51.3741,
+    "lon": -0.09646
+  },
+  {
+    "id": "uk_tfl_JamCams_00002.00635",
+    "title": "Ferry Lane",
+    "view": "Met",
+    "direction": "",
+    "region": "London (UK)",
+    "url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00002.00635.jpg",
+    "lat": 51.51188,
+    "lon": 0.18383
+  },
+  {
+    "id": "uk_tfl_JamCams_00001.04568",
+    "title": "A23 Purley Way/Edgehill Rd",
+    "view": "ZOOM-near old Croydon Airport",
+    "direction": "",
+    "region": "London (UK)",
+    "url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.04568.jpg",
+    "lat": 51.3456,
+    "lon": -0.11434
+  },
+  {
+    "id": "uk_tfl_JamCams_00001.07929",
+    "title": "A41 Hendon Way/Cricklewood Lane",
+    "view": "Zoom-The Vale jct",
+    "direction": "",
+    "region": "London (UK)",
+    "url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.07929.jpg",
+    "lat": 51.5613,
+    "lon": -0.20345
+  },
+  {
+    "id": "uk_tfl_JamCams_00001.06649",
+    "title": "Goldhawk Rd/Hammersmith Grove",
+    "view": "Zoom east - tube station",
+    "direction": "",
+    "region": "London (UK)",
+    "url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.06649.jpg",
+    "lat": 51.5021,
+    "lon": -0.22886
+  },
+  {
+    "id": "uk_tfl_JamCams_00001.03762",
+    "title": "A205 Christchurch Rd/A23 Brixton H",
+    "view": "South - Streatham Hill",
+    "direction": "",
+    "region": "London (UK)",
+    "url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.03762.jpg",
+    "lat": 51.4452,
+    "lon": -0.12418
+  },
+  {
+    "id": "uk_tfl_JamCams_00001.06519",
+    "title": "Buckingham Palace Rd/Eaton Lane",
+    "view": "SOUTH - BPR twds Victoria station",
+    "direction": "",
+    "region": "London (UK)",
+    "url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.06519.jpg",
+    "lat": 51.4972,
+    "lon": -0.14465
+  },
+  {
+    "id": "uk_tfl_JamCams_00001.04214",
+    "title": "Southwark St/Southwark Bdge Rd",
+    "view": "South - Southwark Bridge Road",
+    "direction": "",
+    "region": "London (UK)",
+    "url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.04214.jpg",
+    "lat": 51.5048,
+    "lon": -0.09535
+  },
+  {
+    "id": "uk_tfl_JamCams_00001.04653",
+    "title": "A24 South of Trevelyan Rd",
+    "view": "SOUTH - A24 jct Blackshaw Road",
+    "direction": "",
+    "region": "London (UK)",
+    "url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.04653.jpg",
+    "lat": 51.424,
+    "lon": -0.17185
+  },
+  {
+    "id": "uk_tfl_JamCams_00001.06511",
+    "title": "Victoria St/Wilton Rd",
+    "view": "Zoom - Victoria station",
+    "direction": "",
+    "region": "London (UK)",
+    "url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.06511.jpg",
+    "lat": 51.4963,
+    "lon": -0.14243
+  },
+  {
+    "id": "uk_tfl_JamCams_00001.03757",
+    "title": "A205 E of Sydenham Hill",
+    "view": "Zoom-Sydenham Rise (Horniman Museum ATS)",
+    "direction": "",
+    "region": "London (UK)",
+    "url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.03757.jpg",
+    "lat": 51.4408,
+    "lon": -0.06361
+  },
+  {
+    "id": "uk_tfl_JamCams_00001.03819",
+    "title": "A21 London Rd/Tweedy Rd",
+    "view": "A222 London Road (twds Bromley High Street)",
+    "direction": "",
+    "region": "London (UK)",
+    "url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.03819.jpg",
+    "lat": 51.4089,
+    "lon": 0.01086
+  },
+  {
+    "id": "uk_tfl_JamCams_00001.04640",
+    "title": "Wandsworth Common North",
+    "view": "SOUTH - A214 Trinity Rd",
+    "direction": "",
+    "region": "London (UK)",
+    "url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.04640.jpg",
+    "lat": 51.458,
+    "lon": -0.18139
+  },
+  {
+    "id": "uk_tfl_JamCams_00001.04565",
+    "title": "Stafford Rd/Epsom Rd",
+    "view": "WEST (A232 twds Fiveways)",
+    "direction": "",
+    "region": "London (UK)",
+    "url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.04565.jpg",
+    "lat": 51.3672,
+    "lon": -0.11608
+  },
+  {
+    "id": "uk_tfl_JamCams_00001.04331",
+    "title": "Kennington Oval",
+    "view": "Kennington Oval - N\\/West",
+    "direction": "",
+    "region": "London (UK)",
+    "url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.04331.jpg",
+    "lat": 51.483,
+    "lon": -0.11599
+  },
+  {
+    "id": "uk_tfl_JamCams_00001.02150",
+    "title": "Stratford Broadway/Gt Eastern Rd",
+    "view": "NORTH-A118 Gt Eastern Rd twds Stratford station",
+    "direction": "",
+    "region": "London (UK)",
+    "url": "https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00001.02150.jpg",
+    "lat": 51.5393,
+    "lon": -0.00055
+  },
+  {
+    "id": "sg_lta_2701",
+    "title": "Singapore Cam 2701",
+    "view": "LTA Expressways & Roads",
+    "direction": "",
+    "region": "Singapore (SG)",
+    "url": "https://images.data.gov.sg/api/traffic-images/2026/12/617e45c0-b1e7-40f9-9d01-00973581c8d7.jpg",
+    "lat": 1.447023728,
+    "lon": 103.7716543
+  },
+  {
+    "id": "sg_lta_4703",
+    "title": "Singapore Cam 4703",
+    "view": "LTA Expressways & Roads",
+    "direction": "",
+    "region": "Singapore (SG)",
+    "url": "https://images.data.gov.sg/api/traffic-images/2026/12/3a020907-9ffc-4cde-bdcb-9e3417ed89a5.jpg",
+    "lat": 1.348697862,
+    "lon": 103.6350413
+  },
+  {
+    "id": "sg_lta_4799",
+    "title": "Singapore Cam 4799",
+    "view": "LTA Expressways & Roads",
+    "direction": "",
+    "region": "Singapore (SG)",
+    "url": "https://images.data.gov.sg/api/traffic-images/2026/12/33af9c26-9f30-4735-b78b-e1a60795e107.jpg",
+    "lat": 1.26027777363278,
+    "lon": 103.823888890049
+  },
+  {
+    "id": "sg_lta_4712",
+    "title": "Singapore Cam 4712",
+    "view": "LTA Expressways & Roads",
+    "direction": "",
+    "region": "Singapore (SG)",
+    "url": "https://images.data.gov.sg/api/traffic-images/2026/12/636d2737-3134-48d1-af1b-b0f0b27dc795.jpg",
+    "lat": 1.341244001,
+    "lon": 103.6439134
+  },
+  {
+    "id": "sg_lta_4798",
+    "title": "Singapore Cam 4798",
+    "view": "LTA Expressways & Roads",
+    "direction": "",
+    "region": "Singapore (SG)",
+    "url": "https://images.data.gov.sg/api/traffic-images/2026/12/193280ed-c583-40ee-8fa7-c03fad7a93d0.jpg",
+    "lat": 1.25999999687243,
+    "lon": 103.823611110166
+  },
+  {
+    "id": "windy_au_1793901985",
+    "title": "Sydney \u203a South-west: Sydney Opera House - Sydney Harbour Bridge - Dawes Point",
+    "view": "Sydney, New South Wales",
+    "direction": "",
+    "region": "AU / QLD (Windy)",
+    "url": "https://imgproxy.windy.com/_/preview/plain/current/1793901985/original.jpg?v=2",
+    "lat": -33.849,
+    "lon": 151.214
+  },
+  {
+    "id": "windy_au_1450843353",
+    "title": "Cradle Mountain: Lake Saint Clair National Park - Tasmania, Australia",
+    "view": "unknown, Tasmania",
+    "direction": "",
+    "region": "AU / QLD (Windy)",
+    "url": "https://imgproxy.windy.com/_/preview/plain/current/1450843353/original.jpg?v=2",
+    "lat": -41.65012,
+    "lon": 145.96191
+  },
+  {
+    "id": "windy_au_1433811475",
+    "title": "Hobart \u203a East: Wellington Park",
+    "view": "Hobart, Tasmania",
+    "direction": "",
+    "region": "AU / QLD (Windy)",
+    "url": "https://imgproxy.windy.com/_/preview/plain/current/1433811475/original.jpg?v=2",
+    "lat": -42.89545,
+    "lon": 147.23845
+  },
+  {
+    "id": "windy_au_1301134779",
+    "title": "Brisbane City \u203a North-west: Woolloongabba",
+    "view": "unknown, Queensland",
+    "direction": "",
+    "region": "AU / QLD (Windy)",
+    "url": "https://imgproxy.windy.com/_/preview/plain/current/1301134779/original.jpg?v=2",
+    "lat": -27.49512,
+    "lon": 153.0381
+  },
+  {
+    "id": "windy_au_1199552801",
+    "title": "Adelaide: Victoria Park",
+    "view": "Adelaide, South Australia",
+    "direction": "",
+    "region": "AU / QLD (Windy)",
+    "url": "https://imgproxy.windy.com/_/preview/plain/current/1199552801/original.jpg?v=2",
+    "lat": -34.9329,
+    "lon": 138.6206
+  },
+  {
+    "id": "windy_au_1315548339",
+    "title": "Hervey Bay \u203a North-west: Urraween",
+    "view": "Hervey Bay, Queensland",
+    "direction": "",
+    "region": "AU / QLD (Windy)",
+    "url": "https://imgproxy.windy.com/_/preview/plain/current/1315548339/original.jpg?v=2",
+    "lat": -25.28797,
+    "lon": 152.8371
+  },
+  {
+    "id": "windy_au_1230040418",
+    "title": "Sydney \u203a North: Railway Square - George Street",
+    "view": "Sydney, New South Wales",
+    "direction": "",
+    "region": "AU / QLD (Windy)",
+    "url": "https://imgproxy.windy.com/_/preview/plain/current/1230040418/original.jpg?v=2",
+    "lat": -33.88292,
+    "lon": 151.20413
+  },
+  {
+    "id": "windy_au_1399069290",
+    "title": "Sydney \u203a North: Sydney Opera House",
+    "view": "Sydney, New South Wales",
+    "direction": "",
+    "region": "AU / QLD (Windy)",
+    "url": "https://imgproxy.windy.com/_/preview/plain/current/1399069290/original.jpg?v=2",
+    "lat": -33.87196,
+    "lon": 151.22376
+  },
+  {
+    "id": "windy_au_1230040404",
+    "title": "Sydney \u203a South: Anzac Parade",
+    "view": "Sydney, New South Wales",
+    "direction": "",
+    "region": "AU / QLD (Windy)",
+    "url": "https://imgproxy.windy.com/_/preview/plain/current/1230040404/original.jpg?v=2",
+    "lat": -33.89543,
+    "lon": 151.22152
+  },
+  {
+    "id": "windy_au_1230040465",
+    "title": "Sydney \u203a South: Warringah Freeway",
+    "view": "Sydney, New South Wales",
+    "direction": "",
+    "region": "AU / QLD (Windy)",
+    "url": "https://imgproxy.windy.com/_/preview/plain/current/1230040465/original.jpg?v=2",
+    "lat": -33.8336,
+    "lon": 151.21161
+  }
+]

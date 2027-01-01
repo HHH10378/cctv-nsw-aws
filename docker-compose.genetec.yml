@@ -1,0 +1,51 @@
+services:
+  corridor-intel:
+    build: .
+    container_name: nsw-corridor-genetec-module
+    entrypoint: ["python", "-m", "nsw_cam_archive.web"]
+    ports:
+      - "8090:8090"
+    environment:
+      EXPLORER_HOST: "0.0.0.0"
+      EXPLORER_PORT: "8090"
+      FRAME_ANCESTORS: "${FRAME_ANCESTORS:-*}"
+      EXPLORER_API_TOKEN: "${EXPLORER_API_TOKEN:-}"
+      GENETEC_ENABLED: "${GENETEC_ENABLED:-false}"
+      GENETEC_BASE_URL: "${GENETEC_BASE_URL:-}"
+      GENETEC_USERNAME: "${GENETEC_USERNAME:-}"
+      GENETEC_PASSWORD: "${GENETEC_PASSWORD:-}"
+      GENETEC_APP_ID: "${GENETEC_APP_ID:-nsw-corridor-intel}"
+      GENETEC_VERIFY_TLS: "${GENETEC_VERIFY_TLS:-true}"
+      GENETEC_MAPPING_FILE: "/app/config/genetec_mapping.json"
+      ARCHIVE_S3_BUCKET: "${ARCHIVE_S3_BUCKET:-}"
+      ARCHIVE_S3_PREFIX: "${ARCHIVE_S3_PREFIX:-archive}"
+      AWS_REGION: "${AWS_REGION:-ap-southeast-2}"
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config:ro
+    restart: unless-stopped
+
+  # Optional on-prem NVIDIA GPU VLM/VSS worker (Dell PowerEdge + NVIDIA L4/A10/RTX)
+  vss-gpu:
+    image: nvcr.io/nvidia/pytorch:24.07-py3
+    profiles: ["gpu"]
+    command: ["sleep", "infinity"]
+    volumes:
+      - ./data:/workspace/data
+      - ./scripts:/workspace/scripts:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  # Optional selective RTSP bridge for Genetec Archiver ingestion (starred cameras only)
+  rtsp-bridge:
+    image: bluenviron/mediamtx:latest
+    profiles: ["rtsp"]
+    ports:
+      - "8554:8554"
+    restart: unless-stopped

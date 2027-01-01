@@ -1,0 +1,14 @@
+{
+  "source": "https://aueprod01ckanstg.blob.core.windows.net/public-catalogue/3296c1a6d5d6d070c97a56c2e839bbd00e1e8d3f_data/NSW_oct21_dec21.zip",
+  "size_bytes": 6304830,
+  "files": [
+    "NSW_oct21_dec21.csv"
+  ],
+  "sample_header_and_rows": [
+    "\ufeffstate,clientid,src_stnname,src_stnid,roadname,lat,lng,counter_name,counter_type,dt_from,dt_to,count1,count2,count3,count4,count5,count6,count7,count8,count9,count10,count11,count12",
+    "NSW,nswrms,01004,55306,Western Distributor,-33.86618,151.203201,1 - Northbound,1,2021-10-08 00:00:00.0000000 +11:00,2021-10-08 01:00:00.0000000 +11:00,110,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",
+    "NSW,nswrms,01004,55306,Western Distributor,-33.86618,151.203201,1 - Northbound,1,2021-10-08 01:00:00.0000000 +11:00,2021-10-08 02:00:00.0000000 +11:00,78,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",
+    "NSW,nswrms,01004,55306,Western Distributor,-33.86618,151.203201,1 - Northbound,1,2021-10-08 02:00:00.0000000 +11:00,2021-10-08 03:00:00.0000000 +11:00,75,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL",
+    "NSW,nswrms,01004,55306,Western Distributor,-33.86618,151.203201,1 - Northbound,1,2021-10-08 03:00:00.0000000 +11:00,2021-10-08 04:00:00.0000000 +11:00,94,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL"
+  ]
+}

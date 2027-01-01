@@ -1,0 +1,27 @@
+{
+  "default_custom_event_id": 1001,
+  "default_alarm_id": 2001,
+  "cameras": {
+    "9a00825c-f068-4239-adfb-f258bde9202a": {
+      "label": "Old Windsor Road (Beaumont Hills)",
+      "genetec_camera_guid": "00000000-0000-0000-0000-000000000001",
+      "push_hazards": true,
+      "push_vss_events": ["queued", "wet_road"],
+      "rtsp_bridge": false
+    },
+    "2eb4910f-3ef8-4c38-8812-9bac64a27d09": {
+      "label": "Sydney Harbour Bridge (South)",
+      "genetec_camera_guid": "00000000-0000-0000-0000-000000000002",
+      "push_hazards": true,
+      "push_vss_events": ["queued"],
+      "rtsp_bridge": false
+    },
+    "maritime_bermagui": {
+      "label": "Bermagui Maritime HLS",
+      "genetec_camera_guid": "00000000-0000-0000-0000-000000000003",
+      "push_hazards": false,
+      "push_vss_events": [],
+      "rtsp_bridge": true
+    }
+  }
+}

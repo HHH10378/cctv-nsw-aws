@@ -1,0 +1,215 @@
+{
+  "updated_at": "2026-12-30T00:24:31.125994+00:00",
+  "count": 19,
+  "carparks": [
+    {
+      "id": "10",
+      "name": "Park&Ride - Warriewood",
+      "suburb": "Warriewood",
+      "spots": 233,
+      "occupied": 7,
+      "available": 226,
+      "pct_full": 3,
+      "lat": -33.696887,
+      "lon": 151.302143
+    },
+    {
+      "id": "11",
+      "name": "Park&Ride - Narrabeen",
+      "suburb": "Narrabeen",
+      "spots": 46,
+      "occupied": 10,
+      "available": 36,
+      "pct_full": 22,
+      "lat": -33.714364,
+      "lon": 151.29699
+    },
+    {
+      "id": "12",
+      "name": "Park&Ride - Mona Vale",
+      "suburb": "Mona Vale",
+      "spots": 68,
+      "occupied": 19,
+      "available": 49,
+      "pct_full": 28,
+      "lat": -33.677567,
+      "lon": 151.306512
+    },
+    {
+      "id": "13",
+      "name": "Park&Ride - Dee Why",
+      "suburb": "Dee Why",
+      "spots": 121,
+      "occupied": 10,
+      "available": 111,
+      "pct_full": 8,
+      "lat": -33.750302,
+      "lon": 151.286717
+    },
+    {
+      "id": "14",
+      "name": "Park&Ride - West Ryde",
+      "suburb": "West Ryde",
+      "spots": 151,
+      "occupied": 56,
+      "available": 95,
+      "pct_full": 37,
+      "lat": -33.805993,
+      "lon": 151.091248
+    },
+    {
+      "id": "15",
+      "name": "Park&Ride - Sutherland",
+      "suburb": "Sutherland",
+      "spots": 373,
+      "occupied": 150,
+      "available": 223,
+      "pct_full": 40,
+      "lat": -34.02955,
+      "lon": 151.058409
+    },
+    {
+      "id": "16",
+      "name": "Park&Ride - Leppington",
+      "suburb": "Leppington",
+      "spots": 1684,
+      "occupied": 283,
+      "available": 1401,
+      "pct_full": 17,
+      "lat": -33.953826,
+      "lon": 150.806971
+    },
+    {
+      "id": "17",
+      "name": "Park&Ride - Edmondson Park (south)",
+      "suburb": "Edmondson Park",
+      "spots": 1433,
+      "occupied": 206,
+      "available": 1227,
+      "pct_full": 14,
+      "lat": -33.969476,
+      "lon": 150.856259
+    },
+    {
+      "id": "19",
+      "name": "Park&Ride - Campbelltown Farrow Rd (north)",
+      "suburb": "Campbelltown",
+      "spots": 68,
+      "occupied": 68,
+      "available": 0,
+      "pct_full": 100,
+      "lat": -34.062279,
+      "lon": 150.815283
+    },
+    {
+      "id": "20",
+      "name": "Park&Ride - Campbelltown Hurley St",
+      "suburb": "Campbelltown",
+      "spots": 113,
+      "occupied": 69,
+      "available": 44,
+      "pct_full": 61,
+      "lat": -34.065798,
+      "lon": 150.812432
+    },
+    {
+      "id": "28",
+      "name": "Park&Ride - Tallawong P3",
+      "suburb": "Tallawong",
+      "spots": 397,
+      "occupied": 45,
+      "available": 352,
+      "pct_full": 11,
+      "lat": -33.693832,
+      "lon": 150.903874
+    },
+    {
+      "id": "29",
+      "name": "Park&Ride - Kellyville (north)",
+      "suburb": "Kellyville",
+      "spots": 351,
+      "occupied": 19,
+      "available": 332,
+      "pct_full": 5,
+      "lat": -33.711156,
+      "lon": 150.934364
+    },
+    {
+      "id": "33",
+      "name": "Park&Ride - Cherrybrook",
+      "suburb": "Cherrybrook",
+      "spots": 384,
+      "occupied": 336,
+      "available": 48,
+      "pct_full": 88,
+      "lat": -33.737374,
+      "lon": 151.033431
+    },
+    {
+      "id": "35",
+      "name": "Park&Ride - Beverly Hills",
+      "suburb": "Beverly Hills",
+      "spots": 200,
+      "occupied": 24,
+      "available": 176,
+      "pct_full": 12,
+      "lat": -33.949744,
+      "lon": 151.0801
+    },
+    {
+      "id": "39",
+      "name": "Park&Ride - Edmondson Park (north)",
+      "suburb": "Edmondson Park",
+      "spots": 917,
+      "occupied": 5,
+      "available": 912,
+      "pct_full": 1,
+      "lat": -33.9691,
+      "lon": 150.8616
+    },
+    {
+      "id": "487",
+      "name": "Park&Ride - Kogarah",
+      "suburb": "Kogarah",
+      "spots": 259,
+      "occupied": 108,
+      "available": 151,
+      "pct_full": 42,
+      "lat": -33.96369941,
+      "lon": 151.1319494
+    },
+    {
+      "id": "488",
+      "name": "Park&Ride - Seven Hills",
+      "suburb": "Seven Hills",
+      "spots": 1613,
+      "occupied": 158,
+      "available": 1455,
+      "pct_full": 10,
+      "lat": -33.77304548,
+      "lon": 150.9367514
+    },
+    {
+      "id": "6",
+      "name": "Park&Ride - Gordon Henry St (north)",
+      "suburb": "Gordon",
+      "spots": 213,
+      "occupied": 86,
+      "available": 127,
+      "pct_full": 40,
+      "lat": -33.757065,
+      "lon": 151.154662
+    },
+    {
+      "id": "9",
+      "name": "Park&Ride - Revesby",
+      "suburb": "Revesby",
+      "spots": 931,
+      "occupied": 141,
+      "available": 790,
+      "pct_full": 15,
+      "lat": -33.95107517,
+      "lon": 151.0168491
+    }
+  ]
+}

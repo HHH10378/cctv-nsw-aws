@@ -1,0 +1,347 @@
+[
+  {
+    "json_featuretype": "Maritime_Web_Camera",
+    "LOCATION": "Merimbula",
+    "LINK": "https://roads-waterways.transport.nsw.gov.au/maritime/using-waterways/conditions/web-cameras/merimbula.html",
+    "WEB_CAMERA_ID": 1,
+    "LIVE_FEED": "https://widget.coastalcoms.com/video/3d3a9ea9-8000-4d4e-9e87-5de98f2a15e0",
+    "json_ogc_wkt_crs": "PROJCS[\"GDA2020 / NSW Lambert\",GEOGCS[\"GDA2020\",DATUM[\"Geocentric_Datum_of_Australia_2020\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1168\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"7844\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",-33.25],PARAMETER[\"central_meridian\",147],PARAMETER[\"standard_parallel_1\",-30.75],PARAMETER[\"standard_parallel_2\",-35.75],PARAMETER[\"false_easting\",9300000],PARAMETER[\"false_northing\",4500000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"8058\"]]",
+    "json_geometry": {
+      "type": "Point",
+      "coordinates": [
+        9560418.982500002,
+        4092805.8694
+      ]
+    }
+  },
+  {
+    "json_featuretype": "Maritime_Web_Camera",
+    "LOCATION": "Bermagui",
+    "LINK": "https://roads-waterways.transport.nsw.gov.au/maritime/using-waterways/conditions/web-cameras/bermagui.html",
+    "WEB_CAMERA_ID": 2,
+    "LIVE_FEED": "https://widget.coastalcoms.com/video/afdc038f-b8f6-466d-be38-a561260a45cb",
+    "json_ogc_wkt_crs": "PROJCS[\"GDA2020 / NSW Lambert\",GEOGCS[\"GDA2020\",DATUM[\"Geocentric_Datum_of_Australia_2020\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1168\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"7844\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",-33.25],PARAMETER[\"central_meridian\",147],PARAMETER[\"standard_parallel_1\",-30.75],PARAMETER[\"standard_parallel_2\",-35.75],PARAMETER[\"false_easting\",9300000],PARAMETER[\"false_northing\",4500000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"8058\"]]",
+    "json_geometry": {
+      "type": "Point",
+      "coordinates": [
+        9575716.7496,
+        4143756.3983999994
+      ]
+    }
+  },
+  {
+    "json_featuretype": "Maritime_Web_Camera",
+    "LOCATION": "Shoal Bay - Port Stephens",
+    "LINK": "https://roads-waterways.transport.nsw.gov.au/maritime/using-waterways/conditions/web-cameras/shoal-bay.html",
+    "WEB_CAMERA_ID": 3,
+    "LIVE_FEED": "https://widget.coastalcoms.com/video/364ee26f-ad27-4713-93dd-fcf0f849541e",
+    "json_ogc_wkt_crs": "PROJCS[\"GDA2020 / NSW Lambert\",GEOGCS[\"GDA2020\",DATUM[\"Geocentric_Datum_of_Australia_2020\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1168\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"7844\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",-33.25],PARAMETER[\"central_meridian\",147],PARAMETER[\"standard_parallel_1\",-30.75],PARAMETER[\"standard_parallel_2\",-35.75],PARAMETER[\"false_easting\",9300000],PARAMETER[\"false_northing\",4500000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"8058\"]]",
+    "json_geometry": {
+      "type": "Point",
+      "coordinates": [
+        9784611.4802,
+        4546658.263499998
+      ]
+    }
+  },
+  {
+    "json_featuretype": "Maritime_Web_Camera",
+    "LOCATION": "Lake Eucumbene",
+    "LINK": "https://roads-waterways.transport.nsw.gov.au/maritime/using-waterways/conditions/web-cameras/eucumbene.html",
+    "WEB_CAMERA_ID": 4,
+    "LIVE_FEED": "https://widget.coastalcoms.com/video/ee7e9e78-c228-4868-864c-8e8477a195c4",
+    "json_ogc_wkt_crs": "PROJCS[\"GDA2020 / NSW Lambert\",GEOGCS[\"GDA2020\",DATUM[\"Geocentric_Datum_of_Australia_2020\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1168\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"7844\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",-33.25],PARAMETER[\"central_meridian\",147],PARAMETER[\"standard_parallel_1\",-30.75],PARAMETER[\"standard_parallel_2\",-35.75],PARAMETER[\"false_easting\",9300000],PARAMETER[\"false_northing\",4500000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"8058\"]]",
+    "json_geometry": {
+      "type": "Point",
+      "coordinates": [
+        9453938.916900001,
+        4189315.022499997
+      ]
+    }
+  },
+  {
+    "json_featuretype": "Maritime_Web_Camera",
+    "LOCATION": "South West Rocks",
+    "LINK": "https://roads-waterways.transport.nsw.gov.au/maritime/using-waterways/conditions/web-cameras/south-west-rocks-macleay-river.html",
+    "WEB_CAMERA_ID": 5,
+    "LIVE_FEED": "https://widget.coastalcoms.com/video/4331f3b4-3583-4bfa-b4b0-9b65c3a820dc",
+    "json_ogc_wkt_crs": "PROJCS[\"GDA2020 / NSW Lambert\",GEOGCS[\"GDA2020\",DATUM[\"Geocentric_Datum_of_Australia_2020\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1168\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"7844\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",-33.25],PARAMETER[\"central_meridian\",147],PARAMETER[\"standard_parallel_1\",-30.75],PARAMETER[\"standard_parallel_2\",-35.75],PARAMETER[\"false_easting\",9300000],PARAMETER[\"false_northing\",4500000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"8058\"]]",
+    "json_geometry": {
+      "type": "Point",
+      "coordinates": [
+        9877283.7865,
+        4745595.682499997
+      ]
+    }
+  },
+  {
+    "json_featuretype": "Maritime_Web_Camera",
+    "LOCATION": "South West Rocks - Macleay River",
+    "LINK": "https://roads-waterways.transport.nsw.gov.au/maritime/using-waterways/conditions/web-cameras/south-west-rocks-macleay-river.html",
+    "WEB_CAMERA_ID": 6,
+    "LIVE_FEED": "https://widget.coastalcoms.com/video/ea2bf350-48d7-4017-b8d9-29a24da1785f",
+    "json_ogc_wkt_crs": "PROJCS[\"GDA2020 / NSW Lambert\",GEOGCS[\"GDA2020\",DATUM[\"Geocentric_Datum_of_Australia_2020\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1168\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"7844\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",-33.25],PARAMETER[\"central_meridian\",147],PARAMETER[\"standard_parallel_1\",-30.75],PARAMETER[\"standard_parallel_2\",-35.75],PARAMETER[\"false_easting\",9300000],PARAMETER[\"false_northing\",4500000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"8058\"]]",
+    "json_geometry": {
+      "type": "Point",
+      "coordinates": [
+        9875704.371000001,
+        4746538.3596
+      ]
+    }
+  },
+  {
+    "json_featuretype": "Maritime_Web_Camera",
+    "LOCATION": "Nambucca Heads",
+    "LINK": "https://roads-waterways.transport.nsw.gov.au/maritime/using-waterways/conditions/web-cameras/nambucca-heads.html",
+    "WEB_CAMERA_ID": 7,
+    "LIVE_FEED": "https://widget.coastalcoms.com/video/1dbb0315-6607-4e07-9aed-00a6bd269915",
+    "json_ogc_wkt_crs": "PROJCS[\"GDA2020 / NSW Lambert\",GEOGCS[\"GDA2020\",DATUM[\"Geocentric_Datum_of_Australia_2020\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1168\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"7844\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",-33.25],PARAMETER[\"central_meridian\",147],PARAMETER[\"standard_parallel_1\",-30.75],PARAMETER[\"standard_parallel_2\",-35.75],PARAMETER[\"false_easting\",9300000],PARAMETER[\"false_northing\",4500000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"8058\"]]",
+    "json_geometry": {
+      "type": "Point",
+      "coordinates": [
+        9875793.161300004,
+        4771563.2841
+      ]
+    }
+  },
+  {
+    "json_featuretype": "Maritime_Web_Camera",
+    "LOCATION": "Coffs Harbour",
+    "LINK": "https://roads-waterways.transport.nsw.gov.au/maritime/using-waterways/conditions/web-cameras/coffs-harbour.html",
+    "WEB_CAMERA_ID": 8,
+    "LIVE_FEED": "https://widget.coastalcoms.com/video/c84385c2-10bb-499b-9c23-0542bff3210c",
+    "json_ogc_wkt_crs": "PROJCS[\"GDA2020 / NSW Lambert\",GEOGCS[\"GDA2020\",DATUM[\"Geocentric_Datum_of_Australia_2020\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1168\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"7844\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",-33.25],PARAMETER[\"central_meridian\",147],PARAMETER[\"standard_parallel_1\",-30.75],PARAMETER[\"standard_parallel_2\",-35.75],PARAMETER[\"false_easting\",9300000],PARAMETER[\"false_northing\",4500000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"8058\"]]",
+    "json_geometry": {
+      "type": "Point",
+      "coordinates": [
+        9889994.443800002,
+        4808548.221299997
+      ]
+    }
+  },
+  {
+    "json_featuretype": "Maritime_Web_Camera",
+    "LOCATION": "Camden Haven",
+    "LINK": "https://roads-waterways.transport.nsw.gov.au/maritime/using-waterways/conditions/web-cameras/camden-haven.html",
+    "WEB_CAMERA_ID": 9,
+    "LIVE_FEED": "https://widget.coastalcoms.com/video/f4dfde16-760e-4a34-b455-43519186eeeb",
+    "json_ogc_wkt_crs": "PROJCS[\"GDA2020 / NSW Lambert\",GEOGCS[\"GDA2020\",DATUM[\"Geocentric_Datum_of_Australia_2020\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1168\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"7844\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",-33.25],PARAMETER[\"central_meridian\",147],PARAMETER[\"standard_parallel_1\",-30.75],PARAMETER[\"standard_parallel_2\",-35.75],PARAMETER[\"false_easting\",9300000],PARAMETER[\"false_northing\",4500000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"8058\"]]",
+    "json_geometry": {
+      "type": "Point",
+      "coordinates": [
+        9852829.9688,
+        4663410.904599998
+      ]
+    }
+  },
+  {
+    "json_featuretype": "Maritime_Web_Camera",
+    "LOCATION": "Port Macquarie",
+    "LINK": "https://roads-waterways.transport.nsw.gov.au/maritime/using-waterways/conditions/web-cameras/port-macquarie.html",
+    "WEB_CAMERA_ID": 10,
+    "LIVE_FEED": "https://widget.coastalcoms.com/video/7c3cc779-daa6-48e6-9eed-c102efd59038",
+    "json_ogc_wkt_crs": "PROJCS[\"GDA2020 / NSW Lambert\",GEOGCS[\"GDA2020\",DATUM[\"Geocentric_Datum_of_Australia_2020\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1168\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"7844\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",-33.25],PARAMETER[\"central_meridian\",147],PARAMETER[\"standard_parallel_1\",-30.75],PARAMETER[\"standard_parallel_2\",-35.75],PARAMETER[\"false_easting\",9300000],PARAMETER[\"false_northing\",4500000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"8058\"]]",
+    "json_geometry": {
+      "type": "Point",
+      "coordinates": [
+        9861980.6224,
+        4685811.238199998
+      ]
+    }
+  },
+  {
+    "json_featuretype": "Maritime_Web_Camera",
+    "LOCATION": "Narooma",
+    "LINK": "https://roads-waterways.transport.nsw.gov.au/maritime/using-waterways/conditions/web-cameras/narooma.html",
+    "WEB_CAMERA_ID": 11,
+    "LIVE_FEED": "https://widget.coastalcoms.com/video/fe86b545-d2c7-480d-9842-1f0e8f31dab8",
+    "json_ogc_wkt_crs": "PROJCS[\"GDA2020 / NSW Lambert\",GEOGCS[\"GDA2020\",DATUM[\"Geocentric_Datum_of_Australia_2020\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1168\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"7844\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",-33.25],PARAMETER[\"central_meridian\",147],PARAMETER[\"standard_parallel_1\",-30.75],PARAMETER[\"standard_parallel_2\",-35.75],PARAMETER[\"false_easting\",9300000],PARAMETER[\"false_northing\",4500000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"8058\"]]",
+    "json_geometry": {
+      "type": "Point",
+      "coordinates": [
+        9581700.003500002,
+        4167274.9788000006
+      ]
+    }
+  },
+  {
+    "json_featuretype": "Maritime_Web_Camera",
+    "LOCATION": "Moruya",
+    "LINK": "https://roads-waterways.transport.nsw.gov.au/maritime/using-waterways/conditions/web-cameras/moruya.html",
+    "WEB_CAMERA_ID": 12,
+    "LIVE_FEED": "https://widget.coastalcoms.com/video/4fca2d26-c6af-493a-9f22-b2b2dac9b803",
+    "json_ogc_wkt_crs": "PROJCS[\"GDA2020 / NSW Lambert\",GEOGCS[\"GDA2020\",DATUM[\"Geocentric_Datum_of_Australia_2020\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1168\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"7844\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",-33.25],PARAMETER[\"central_meridian\",147],PARAMETER[\"standard_parallel_1\",-30.75],PARAMETER[\"standard_parallel_2\",-35.75],PARAMETER[\"false_easting\",9300000],PARAMETER[\"false_northing\",4500000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"8058\"]]",
+    "json_geometry": {
+      "type": "Point",
+      "coordinates": [
+        9584423.9613,
+        4201106.339700002
+      ]
+    }
+  },
+  {
+    "json_featuretype": "Maritime_Web_Camera",
+    "LOCATION": "Batemans Bay",
+    "LINK": "https://roads-waterways.transport.nsw.gov.au/maritime/using-waterways/conditions/web-cameras/batemans-bay.html",
+    "WEB_CAMERA_ID": 13,
+    "LIVE_FEED": "https://widget.coastalcoms.com/video/4497b0d4-769e-4084-9e18-0bf1a46203bd",
+    "json_ogc_wkt_crs": "PROJCS[\"GDA2020 / NSW Lambert\",GEOGCS[\"GDA2020\",DATUM[\"Geocentric_Datum_of_Australia_2020\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1168\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"7844\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",-33.25],PARAMETER[\"central_meridian\",147],PARAMETER[\"standard_parallel_1\",-30.75],PARAMETER[\"standard_parallel_2\",-35.75],PARAMETER[\"false_easting\",9300000],PARAMETER[\"false_northing\",4500000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"8058\"]]",
+    "json_geometry": {
+      "type": "Point",
+      "coordinates": [
+        9589197.123099998,
+        4221895.843099996
+      ]
+    }
+  },
+  {
+    "json_featuretype": "Maritime_Web_Camera",
+    "LOCATION": "Sussex Inlet",
+    "LINK": "https://roads-waterways.transport.nsw.gov.au/maritime/using-waterways/conditions/web-cameras/sussex-inlet.html",
+    "WEB_CAMERA_ID": 14,
+    "LIVE_FEED": "https://widget.coastalcoms.com/video/fd63fb0e-1846-457f-9594-90f54b037b99",
+    "json_ogc_wkt_crs": "PROJCS[\"GDA2020 / NSW Lambert\",GEOGCS[\"GDA2020\",DATUM[\"Geocentric_Datum_of_Australia_2020\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1168\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"7844\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",-33.25],PARAMETER[\"central_meridian\",147],PARAMETER[\"standard_parallel_1\",-30.75],PARAMETER[\"standard_parallel_2\",-35.75],PARAMETER[\"false_easting\",9300000],PARAMETER[\"false_northing\",4500000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"8058\"]]",
+    "json_geometry": {
+      "type": "Point",
+      "coordinates": [
+        9626856.916900001,
+        4281555.189999996
+      ]
+    }
+  },
+  {
+    "json_featuretype": "Maritime_Web_Camera",
+    "LOCATION": "Brunswick Heads",
+    "LINK": "https://roads-waterways.transport.nsw.gov.au/maritime/using-waterways/conditions/web-cameras/brunswick-heads.html",
+    "WEB_CAMERA_ID": 15,
+    "LIVE_FEED": "https://widget.coastalcoms.com/video/db6bcca9-545e-4575-95ee-a5b1d4786f63",
+    "json_ogc_wkt_crs": "PROJCS[\"GDA2020 / NSW Lambert\",GEOGCS[\"GDA2020\",DATUM[\"Geocentric_Datum_of_Australia_2020\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1168\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"7844\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",-33.25],PARAMETER[\"central_meridian\",147],PARAMETER[\"standard_parallel_1\",-30.75],PARAMETER[\"standard_parallel_2\",-35.75],PARAMETER[\"false_easting\",9300000],PARAMETER[\"false_northing\",4500000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"8058\"]]",
+    "json_geometry": {
+      "type": "Point",
+      "coordinates": [
+        9942718.5292,
+        5002254.861899992
+      ]
+    }
+  },
+  {
+    "json_featuretype": "Maritime_Web_Camera",
+    "LOCATION": "Tweed Heads",
+    "LINK": "https://roads-waterways.transport.nsw.gov.au/maritime/using-waterways/conditions/web-cameras/tweed-heads.html",
+    "WEB_CAMERA_ID": 16,
+    "LIVE_FEED": "https://widget.coastalcoms.com/video/ebe03351-5116-4987-9e59-52776a7b3af2",
+    "json_ogc_wkt_crs": "PROJCS[\"GDA2020 / NSW Lambert\",GEOGCS[\"GDA2020\",DATUM[\"Geocentric_Datum_of_Australia_2020\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1168\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"7844\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",-33.25],PARAMETER[\"central_meridian\",147],PARAMETER[\"standard_parallel_1\",-30.75],PARAMETER[\"standard_parallel_2\",-35.75],PARAMETER[\"false_easting\",9300000],PARAMETER[\"false_northing\",4500000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"8058\"]]",
+    "json_geometry": {
+      "type": "Point",
+      "coordinates": [
+        9944824.878399996,
+        5043719.6469
+      ]
+    }
+  },
+  {
+    "json_featuretype": "Maritime_Web_Camera",
+    "LOCATION": "Iluka/Yamba",
+    "LINK": "https://roads-waterways.transport.nsw.gov.au/maritime/using-waterways/conditions/web-cameras/iluka-yamba.html",
+    "WEB_CAMERA_ID": 17,
+    "LIVE_FEED": "https://widget.coastalcoms.com/video/26f42761-cece-45f3-94c8-5edb9508dee1",
+    "json_ogc_wkt_crs": "PROJCS[\"GDA2020 / NSW Lambert\",GEOGCS[\"GDA2020\",DATUM[\"Geocentric_Datum_of_Australia_2020\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1168\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"7844\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",-33.25],PARAMETER[\"central_meridian\",147],PARAMETER[\"standard_parallel_1\",-30.75],PARAMETER[\"standard_parallel_2\",-35.75],PARAMETER[\"false_easting\",9300000],PARAMETER[\"false_northing\",4500000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"8058\"]]",
+    "json_geometry": {
+      "type": "Point",
+      "coordinates": [
+        9917466.098200005,
+        4905471.716599995
+      ]
+    }
+  },
+  {
+    "json_featuretype": "Maritime_Web_Camera",
+    "LOCATION": "Evans Head",
+    "LINK": "https://roads-waterways.transport.nsw.gov.au/maritime/using-waterways/conditions/web-cameras/evans-head.html",
+    "WEB_CAMERA_ID": 18,
+    "LIVE_FEED": "https://widget.coastalcoms.com/video/a7e20076-4e9e-4239-8529-ee3389a718ad",
+    "json_ogc_wkt_crs": "PROJCS[\"GDA2020 / NSW Lambert\",GEOGCS[\"GDA2020\",DATUM[\"Geocentric_Datum_of_Australia_2020\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1168\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"7844\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",-33.25],PARAMETER[\"central_meridian\",147],PARAMETER[\"standard_parallel_1\",-30.75],PARAMETER[\"standard_parallel_2\",-35.75],PARAMETER[\"false_easting\",9300000],PARAMETER[\"false_northing\",4500000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"8058\"]]",
+    "json_geometry": {
+      "type": "Point",
+      "coordinates": [
+        9927333.234800003,
+        4939081.351899998
+      ]
+    }
+  },
+  {
+    "json_featuretype": "Maritime_Web_Camera",
+    "LOCATION": "Ballina",
+    "LINK": "https://roads-waterways.transport.nsw.gov.au/maritime/using-waterways/conditions/web-cameras/ballina.html",
+    "WEB_CAMERA_ID": 19,
+    "LIVE_FEED": "https://widget.coastalcoms.com/video/76818de6-1bc6-44d2-943a-3a905ee9c132",
+    "json_ogc_wkt_crs": "PROJCS[\"GDA2020 / NSW Lambert\",GEOGCS[\"GDA2020\",DATUM[\"Geocentric_Datum_of_Australia_2020\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1168\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"7844\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",-33.25],PARAMETER[\"central_meridian\",147],PARAMETER[\"standard_parallel_1\",-30.75],PARAMETER[\"standard_parallel_2\",-35.75],PARAMETER[\"false_easting\",9300000],PARAMETER[\"false_northing\",4500000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"8058\"]]",
+    "json_geometry": {
+      "type": "Point",
+      "coordinates": [
+        9943950.085,
+        4965533.140699998
+      ]
+    }
+  },
+  {
+    "json_featuretype": "Maritime_Web_Camera",
+    "LOCATION": "Swansea",
+    "LINK": "https://roads-waterways.transport.nsw.gov.au/maritime/using-waterways/conditions/web-cameras/swansea.html",
+    "WEB_CAMERA_ID": 20,
+    "LIVE_FEED": "https://widget.coastalcoms.com/video/5bb0d918-2423-4b5c-9840-c6599108523e",
+    "json_ogc_wkt_crs": "PROJCS[\"GDA2020 / NSW Lambert\",GEOGCS[\"GDA2020\",DATUM[\"Geocentric_Datum_of_Australia_2020\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1168\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"7844\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",-33.25],PARAMETER[\"central_meridian\",147],PARAMETER[\"standard_parallel_1\",-30.75],PARAMETER[\"standard_parallel_2\",-35.75],PARAMETER[\"false_easting\",9300000],PARAMETER[\"false_northing\",4500000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"8058\"]]",
+    "json_geometry": {
+      "type": "Point",
+      "coordinates": [
+        9734916.3261,
+        4508233.400899995
+      ]
+    }
+  },
+  {
+    "json_featuretype": "Maritime_Web_Camera",
+    "LOCATION": "Tweed Heads entrance",
+    "LINK": "https://roads-waterways.transport.nsw.gov.au/maritime/using-waterways/conditions/web-cameras/tweed-heads-entrance.html",
+    "WEB_CAMERA_ID": 22,
+    "LIVE_FEED": "https://widget.coastalcoms.com/video/6321b2c5-7545-49d1-83b3-a10fd2c8926b",
+    "json_ogc_wkt_crs": "PROJCS[\"GDA2020 / NSW Lambert\",GEOGCS[\"GDA2020\",DATUM[\"Geocentric_Datum_of_Australia_2020\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1168\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"7844\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",-33.25],PARAMETER[\"central_meridian\",147],PARAMETER[\"standard_parallel_1\",-30.75],PARAMETER[\"standard_parallel_2\",-35.75],PARAMETER[\"false_easting\",9300000],PARAMETER[\"false_northing\",4500000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"8058\"]]",
+    "json_geometry": {
+      "type": "Point",
+      "coordinates": [
+        9944825.572099999,
+        5043096.811999999
+      ]
+    }
+  },
+  {
+    "json_featuretype": "Maritime_Web_Camera",
+    "LOCATION": "Forster",
+    "LINK": "https://roads-waterways.transport.nsw.gov.au/maritime/using-waterways/conditions/web-cameras/forster.html",
+    "WEB_CAMERA_ID": 21,
+    "LIVE_FEED": "https://widget.coastalcoms.com/video/2bb39d41-38bd-4808-9c52-d4fee1525d0b",
+    "json_ogc_wkt_crs": "PROJCS[\"GDA2020 / NSW Lambert\",GEOGCS[\"GDA2020\",DATUM[\"Geocentric_Datum_of_Australia_2020\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1168\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"7844\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",-33.25],PARAMETER[\"central_meridian\",147],PARAMETER[\"standard_parallel_1\",-30.75],PARAMETER[\"standard_parallel_2\",-35.75],PARAMETER[\"false_easting\",9300000],PARAMETER[\"false_northing\",4500000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"8058\"]]",
+    "json_geometry": {
+      "type": "Point",
+      "coordinates": [
+        9818944.120399997,
+        4605372.581899995
+      ]
+    }
+  },
+  {
+    "json_featuretype": "Maritime_Web_Camera",
+    "LOCATION": "Cudgen",
+    "LINK": "https://roads-waterways.transport.nsw.gov.au/maritime/using-waterways/conditions/web-cameras/cudgen.html",
+    "WEB_CAMERA_ID": 23,
+    "LIVE_FEED": "https://widget.coastalcoms.com/video/73a52fac-d291-42be-a1f1-dd859c5dd28f",
+    "json_ogc_wkt_crs": "PROJCS[\"GDA2020 / NSW Lambert\",GEOGCS[\"GDA2020\",DATUM[\"Geocentric_Datum_of_Australia_2020\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1168\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"7844\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",-33.25],PARAMETER[\"central_meridian\",147],PARAMETER[\"standard_parallel_1\",-30.75],PARAMETER[\"standard_parallel_2\",-35.75],PARAMETER[\"false_easting\",9300000],PARAMETER[\"false_northing\",4500000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"8058\"]]",
+    "json_geometry": {
+      "type": "Point",
+      "coordinates": [
+        9947503.1541,
+        5033235.8303999975
+      ]
+    }
+  }
+]

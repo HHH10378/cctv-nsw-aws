@@ -1,0 +1,122 @@
+[
+  {
+    "id": "013a2ba2-6000-46e3-bc3f-bc0a914f2607",
+    "title": "Giinagay Way (Macksville)",
+    "region": "REG_NORTH",
+    "url": "https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/giinagay_way_macksville.jpeg"
+  },
+  {
+    "id": "b1efc3c0-7d62-48af-a743-c0455e0d3488",
+    "title": "Echuca-Moama Bridge (Moama)",
+    "region": "REG_SOUTH",
+    "url": "https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/echuca-moama_bridge_moama.jpeg"
+  },
+  {
+    "id": "dab8fbc1-2173-4e25-bed3-eed2c7e655ed",
+    "title": "Chifley Road (Bell)",
+    "region": "REG_WEST",
+    "url": "https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/chifley_road_bell.jpeg"
+  },
+  {
+    "id": "d29d6804-de4e-46b6-9913-32efc76cebe6",
+    "title": "Pacific Highway & Orlando Street (Coffs Harbour)",
+    "region": "Regional North",
+    "url": "https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/pacific_highway_&_orlando_st_coffs_harbour.jpeg"
+  },
+  {
+    "id": "9ca3da77-7d9c-4820-a23a-df48d4712522",
+    "title": "Airport Drive (Mascot)",
+    "region": "SYD_MET",
+    "url": "https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/airport_dr_mascot.jpeg"
+  },
+  {
+    "id": "2e641353-0357-44c5-9540-4c1acbe1ce08",
+    "title": "Burnt Bridge Creek (Balgowlah)",
+    "region": "SYD_NORTH",
+    "url": "https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/burnt_bridge_creek_balgowlah.jpeg"
+  },
+  {
+    "id": "023651ee-389c-4677-978e-d39b6c24c1e7",
+    "title": "5 Ways (Miranda)",
+    "region": "SYD_SOUTH",
+    "url": "https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/5_ways_miranda.jpeg"
+  },
+  {
+    "id": "0b7d30e9-36d3-496f-903b-b319d42d2d8d",
+    "title": "Camden Bypass (Narellan)",
+    "region": "SYD_WEST",
+    "url": "https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/camden_bypass_narellan.jpeg"
+  },
+  {
+    "id": "2c194a4e-2410-4135-aade-edab8e26c5c2",
+    "title": "Hunter Expressway (Buchanan)",
+    "region": "REG_NORTH",
+    "url": "https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/hunter_expressway_buchanan.jpeg"
+  },
+  {
+    "id": "0a7ac783-9491-43a0-a5bc-db8e586afea7",
+    "title": "Five Islands Road (Port Kembla)",
+    "region": "REG_SOUTH",
+    "url": "https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/five_islands_road_port_kembla.jpeg"
+  },
+  {
+    "id": "c2243e49-2f68-46e7-b18c-ed50234f0217",
+    "title": "Great Western Highway (Bathurst)",
+    "region": "REG_WEST",
+    "url": "https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/great_western_highway_bathurst.jpeg"
+  },
+  {
+    "id": "d103f206-1abb-4056-bf3d-2da06e579be4",
+    "title": "Alison Road (Randwick)",
+    "region": "SYD_MET",
+    "url": "https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/alison_road_randwick.jpeg"
+  },
+  {
+    "id": "d6ab6fad-fd37-4964-ae91-6673ba55bfc7",
+    "title": "Carlingford Road (Epping)",
+    "region": "SYD_NORTH",
+    "url": "https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/carlingford_road_epping.jpeg"
+  },
+  {
+    "id": "1080e6a0-a9ff-4201-b4be-7505251c4ec0",
+    "title": "Audley Road (Audley Weir)",
+    "region": "SYD_SOUTH",
+    "url": "https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/audley_road_audley_weir.jpeg"
+  },
+  {
+    "id": "1b7b73bd-a42a-42ef-b6c6-753a51629096",
+    "title": "Cumberland Highway (Merrylands)",
+    "region": "SYD_WEST",
+    "url": "https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/cumberland_highway_merrylands.jpeg"
+  },
+  {
+    "id": "dda56dad-8767-4801-b733-6e30b7dc02de",
+    "title": "Hunter Expressway and Lovedale Road",
+    "region": "REG_NORTH",
+    "url": "https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/hunter_expressway_and_lovedale_rd.jpeg"
+  },
+  {
+    "id": "b027d5b4-5ae3-45e6-ad07-5d24de169639",
+    "title": "Kosciuszko Rd & Alpine Way (Jindabyne)",
+    "region": "REG_SOUTH",
+    "url": "https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/kosciuszko_rd_&_alpine_way_jindabyne.jpeg"
+  },
+  {
+    "id": "648dd902-9d9b-49ad-ba6f-f8bd511ca8f7",
+    "title": "Great Western Highway (Hazelbrook)",
+    "region": "REG_WEST",
+    "url": "https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/great_western_highway_hazelbrook.jpeg"
+  },
+  {
+    "id": "285aad4a-4108-4800-99a5-220b9d27d8b0",
+    "title": "Anzac Bridge (Eastbound)",
+    "region": "SYD_MET",
+    "url": "https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/anzac_bridge_eastbound.jpeg"
+  },
+  {
+    "id": "8c02f033-6678-480d-a660-ccd20e3129b2",
+    "title": "Cumberland Highway (Carlingford)",
+    "region": "SYD_NORTH",
+    "url": "https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/cumberland_highway_carlingford.jpeg"
+  }
+]
