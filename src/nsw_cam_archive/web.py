@@ -96,13 +96,18 @@ def reload_runtime(config: ModuleConfig | None = None) -> None:
 
 
 def _sync_archive_index() -> None:
-    """Incrementally parse any new index/*.jsonl files into memory."""
+    """Incrementally parse any new index/*.jsonl files into memory (compact & bounded)."""
     global _TOTAL_VALID_FRAMES
     index_dir = ARCHIVE_DIR / "index"
     if not index_dir.exists():
         return
+    import os
+    max_files = int(os.getenv("EXPLORER_MAX_INDEX_FILES", "500") or "500")
+    all_files = sorted(index_dir.glob("*.jsonl"))
+    if max_files > 0 and len(all_files) > max_files:
+        all_files = all_files[-max_files:]
     with _INDEX_LOCK:
-        for path in sorted(index_dir.glob("*.jsonl")):
+        for path in all_files:
             if path.name in _PARSED_INDEX_FILES:
                 continue
             try:
@@ -117,8 +122,18 @@ def _sync_archive_index() -> None:
                         cid = obs.get("camera_id")
                         if not cid:
                             continue
-                        _FRAMES_BY_CAM.setdefault(cid, []).append(obs)
-                        ts = obs.get("captured_at")
+                        compact = {
+                            "camera_id": cid,
+                            "captured_at": obs.get("captured_at"),
+                            "bundle_file": obs.get("bundle_file"),
+                            "byte_offset": obs.get("byte_offset"),
+                            "byte_length": obs.get("byte_length"),
+                            "size_bytes": obs.get("size_bytes"),
+                            "sha256": obs.get("sha256"),
+                            "cf_pop": obs.get("cf_pop"),
+                        }
+                        _FRAMES_BY_CAM.setdefault(cid, []).append(compact)
+                        ts = compact["captured_at"]
                         if ts:
                             _ARCHIVE_DATES.add(ts[:10])
                         _TOTAL_VALID_FRAMES += 1
