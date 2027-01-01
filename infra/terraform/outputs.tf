@@ -19,13 +19,13 @@ output "portal_instance_id" {
 }
 
 output "portal_public_ip" {
-  value = aws_instance.portal.public_ip
+  value = aws_eip.portal.public_ip
 }
 
 output "portal_https_url" {
-  value = var.portal_domain != "" ? "https://${var.portal_domain}" : "https://${aws_instance.portal.public_ip}.sslip.io"
+  value = var.portal_domain != "" ? "https://${var.portal_domain}" : "https://${aws_eip.portal.public_ip}.sslip.io"
 }
 
 output "portal_http_url" {
-  value = "http://${aws_instance.portal.public_ip}"
+  value = "http://${aws_eip.portal.public_ip}"
 }

@@ -273,6 +273,15 @@ resource "aws_instance" "portal" {
   }
 }
 
+resource "aws_eip" "portal" {
+  domain   = "vpc"
+  instance = aws_instance.portal.id
+
+  tags = {
+    Name = "${var.project_name}-portal-eip"
+  }
+}
+
 resource "aws_ecr_repository" "collector" {
   name                 = var.project_name
   image_tag_mutability = "IMMUTABLE"
