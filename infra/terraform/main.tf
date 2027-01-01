@@ -36,7 +36,7 @@ resource "aws_s3_bucket_versioning" "archive" {
 
 # Cost-control lifecycle for $30/mo starter budget:
 # - Keep index/*.jsonl in S3 Standard (tiny text files for instant search)
-# - Tier bundles/*.bin from Standard -> Glacier Instant Retrieval (day 2) -> Glacier Deep Archive (day 7)
+# - Tier bundles/*.bin from Standard -> Glacier Deep Archive after 7 days
 resource "aws_s3_bucket_lifecycle_configuration" "archive_cost_control" {
   bucket = aws_s3_bucket.archive.id
 
@@ -46,11 +46,6 @@ resource "aws_s3_bucket_lifecycle_configuration" "archive_cost_control" {
 
     filter {
       prefix = "archive/bundles/"
-    }
-
-    transition {
-      days          = 2
-      storage_class = "GLACIER_IR"
     }
 
     transition {
