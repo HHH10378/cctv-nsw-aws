@@ -39,6 +39,42 @@ USERS_FILE = ROOT / "data" / "users.json"
 _CONFIG = ModuleConfig.from_env()
 _GENETEC = GenetecWebSdkClient(_CONFIG)
 _AUTH = AuthManager(USERS_FILE)
+_S3_CLIENT: Any = None
+
+
+def _get_s3_client() -> Any:
+    global _S3_CLIENT
+    if _S3_CLIENT is None and _CONFIG.s3_bucket:
+        import boto3
+
+        _S3_CLIENT = boto3.client("s3")
+    return _S3_CLIENT
+
+
+def _read_frame_bytes(bundle: str, offset: int, length: int) -> bytes | None:
+    """Read a frame from local archive disk, falling back to S3 byte-range GET when configured."""
+    if not bundle or length <= 0:
+        return None
+    bundle_path = (ARCHIVE_DIR / bundle).resolve()
+    if str(bundle_path).startswith(str(ARCHIVE_DIR.resolve())) and bundle_path.exists():
+        with bundle_path.open("rb") as bf:
+            bf.seek(offset)
+            data = bf.read(length)
+        if len(data) == length:
+            return data
+    if _CONFIG.s3_bucket:
+        try:
+            s3 = _get_s3_client()
+            key = f"{_CONFIG.s3_prefix.strip('/')}/{bundle.lstrip('/')}"
+            resp = s3.get_object(
+                Bucket=_CONFIG.s3_bucket,
+                Key=key,
+                Range=f"bytes={offset}-{offset + length - 1}",
+            )
+            return resp["Body"].read()
+        except Exception:
+            return None
+    return None
 
 # Incremental in-memory archive index cache (parses each .jsonl file only once)
 _INDEX_LOCK = threading.Lock()
@@ -827,16 +863,10 @@ class ExplorerHandler(BaseHTTPRequestHandler):
             except ValueError:
                 self.send_error(400, "invalid offset/length")
                 return
-            bundle_path = (ARCHIVE_DIR / bundle).resolve()
-            if (
-                not str(bundle_path).startswith(str(ARCHIVE_DIR.resolve()))
-                or not bundle_path.exists()
-            ):
+            data = _read_frame_bytes(bundle, offset, length)
+            if not data:
                 self.send_error(404, "bundle not found")
                 return
-            with bundle_path.open("rb") as bf:
-                bf.seek(offset)
-                data = bf.read(length)
             self.send_response(200)
             self.send_header("Content-Type", "image/jpeg")
             self.send_header("Content-Length", str(len(data)))
