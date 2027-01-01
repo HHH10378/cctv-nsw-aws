@@ -248,8 +248,9 @@ resource "aws_instance" "portal" {
     WantedBy=multi-user.target
     UNIT
 
-    # Configure Caddy with automatic HTTPS via sslip.io (or custom domain)
-    PUBLIC_IP=$(curl -s http://169.254.169.254/latest/meta-data/public-ipv4)
+    # Configure Caddy with automatic HTTPS via sslip.io (or custom domain) using IMDSv2
+    IMDS_TOKEN=$(curl -s -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 21600")
+    PUBLIC_IP=$(curl -s -H "X-aws-ec2-metadata-token: $IMDS_TOKEN" http://169.254.169.254/latest/meta-data/public-ipv4)
     DOMAIN="${var.portal_domain}"
     if [ -z "$DOMAIN" ]; then
       DOMAIN="$${PUBLIC_IP}.sslip.io"

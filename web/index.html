@@ -572,7 +572,12 @@
           <div id="vssText" style="font-size:0.8rem;color:#e2e8f0;margin:4px 0 8px;"></div>
           <div id="vssEvents" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
         </div>
-        <div class="meta-grid" id="modalMetaGrid"></div>
+        <details id="modalMetaDetails" style="margin:10px 0 6px;">
+          <summary style="cursor:pointer;font-size:0.78rem;color:#94a3b8;user-select:none;padding:4px 0;font-weight:600;">
+            Camera &amp; Frame Details (ID, GPS, SHA-256)
+          </summary>
+          <div class="meta-grid" id="modalMetaGrid" style="margin-top:8px;"></div>
+        </details>
         <div class="strip-section">
           <h3 id="stripHeading">Captured Frames</h3>
           <div class="strip" id="modalStrip"></div>
